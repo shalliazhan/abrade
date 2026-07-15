@@ -1,0 +1,3624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>可持续发展中心-AB角视图</title>
+<style>
+/* ============================================
+   可持续发展中心-AB角视图 — 样式表（内联）
+   颜色：蓝 #0052D9  白 #FFFFFF
+   字体：腾讯 w7(700) / w3(300)
+   ============================================ */
+
+/* ---- 全局 ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue: #0052D9;
+  --white: #FFFFFF;
+  --gray: #666;
+  --light-gray: #f5f7fa;
+  --dark-gray: #4a4a4a;
+  --border-radius: 6px;
+}
+
+body {
+  font-family: 'TencentSans W7', 'TencentSans W3', -apple-system, BlinkMacSystemFont,
+               'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  color: var(--blue);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.w7 { font-weight: 700; }
+.w3 { font-weight: 300; }
+
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; }
+
+
+/* ==================== 界面1 ==================== */
+
+.screen1-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 12px 40px;
+}
+
+/* —— 输入区 —— */
+.input-section {
+  display: flex; gap: 10px; align-items: center;
+  flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid #e8edf3;
+}
+#inp-name {
+  flex: 1; min-width: 180px; height: 38px; padding: 0 12px;
+  border: 1.5px solid var(--blue); color: var(--blue); background: var(--white);
+  border-radius: var(--border-radius); outline: none; font-size: 14px;
+}
+#inp-name::placeholder { color: #99b3e8; }
+#sel-category {
+  height: 38px; padding: 0 12px; border: 1.5px solid var(--blue);
+  color: var(--blue); background: var(--white); border-radius: var(--border-radius);
+  outline: none; font-size: 14px; cursor: pointer;
+}
+.btn-primary {
+  height: 38px; padding: 0 22px; background: var(--blue); color: var(--white);
+  border: none; border-radius: var(--border-radius); cursor: pointer;
+  font-size: 14px; transition: opacity .15s;
+}
+.btn-primary:hover { opacity: .88; }
+
+/* —— 三列整体布局（人员 / 对接方 / 视图+按钮） —— */
+.three-col {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 7fr;
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+.col { min-width: 0; }
+.col-view { min-width: 0; }
+.view-title {
+  display: block; width: fit-content; margin: 0 auto 10px; padding: 6px 24px;
+  border: 1.5px solid var(--blue); color: var(--white); background: var(--blue);
+  border-radius: var(--border-radius); font-size: 15px; letter-spacing: 1px;
+  text-align: center;
+}
+/* 视图标题栏：标题居中，对齐按钮居左、分列按钮居右 */
+.view-head { position: relative; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; min-height: 32px; }
+.btn-align {
+  position: absolute; left: 0;
+  background: #8a94a6; color: #fff; border: none;
+  border-radius: var(--border-radius); padding: 5px 16px;
+  font-size: 13px; letter-spacing: 1px; cursor: pointer;
+}
+.btn-align:hover { background: #6f7889; }
+.head-btns { position: absolute; right: 0; display: flex; gap: 8px; }
+.btn-tool {
+  background: #8a94a6; color: #fff; border: none;
+  border-radius: var(--border-radius); padding: 5px 16px;
+  font-size: 13px; letter-spacing: 1px; cursor: pointer;
+}
+.btn-tool:hover { background: #6f7889; }
+.btn-split {
+  background: #8a94a6; color: #fff; border: none;
+  border-radius: var(--border-radius); padding: 5px 16px;
+  font-size: 13px; letter-spacing: 1px; cursor: pointer;
+}
+.btn-split:hover { background: #6f7889; }
+.download-menu {
+  position: absolute; right: 0; top: 40px; z-index: 60;
+  background: #fff; border: 1px solid #d6dbe3; border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15); padding: 6px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.download-menu.hidden { display: none; }
+.download-menu button {
+  background: #f4f6f9; color: #2b3a55; border: none; border-radius: 6px;
+  padding: 8px 20px; font-size: 13px; cursor: pointer; text-align: left; white-space: nowrap;
+}
+.download-menu button:hover { background: #e6ebf2; }
+.panel-title {
+  display: inline-block; padding: 6px 24px; margin-bottom: 10px;
+  border: 1.5px solid var(--white); color: var(--white);
+  background: var(--blue); border-radius: var(--border-radius);
+  font-size: 15px; letter-spacing: 1px;
+}
+.panel-list { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+
+/* 面板条目 */
+.panel-item {
+  position: relative; display: inline-flex; align-items: center;
+  padding: 6px 28px 6px 12px; border: 1px solid var(--blue);
+  border-radius: var(--border-radius); color: var(--blue);
+  background: var(--white); font-size: 13px; cursor: grab;
+  user-select: none; touch-action: none; max-width: 100%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: box-shadow .15s;
+}
+.panel-item:hover { box-shadow: 0 1px 6px rgba(0,82,217,.18); }
+.panel-item .del-x {
+  position: absolute; top: 2px; right: 4px; width: 18px; height: 18px;
+  display: none; align-items: center; justify-content: center;
+  color: var(--blue); font-size: 13px; line-height: 1;
+  border-radius: 50%; cursor: pointer; z-index: 2;
+}
+.panel-item:hover .del-x { display: flex; }
+.panel-item .del-x:hover { background: rgba(0,82,217,.08); }
+
+/* —— 匹配画布 —— */
+.canvas-wrap {
+  position: relative; width: 100%; min-height: 420px; max-height: 72vh;
+  background: var(--light-gray); border: 1.5px solid #dce4ef;
+  border-radius: var(--border-radius); overflow: auto;
+}
+  .canvas-inner {
+  position: relative; width: 100%; min-width: 600px;
+}
+#canvas-lines {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%; pointer-events: none; z-index: 1;
+}
+#canvas-nodes {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2;
+}
+#canvas-lines line { stroke: var(--blue); stroke-width: 1.8; }
+#canvas-lines text {
+  fill: var(--blue); font-size: 11px; paint-order: stroke;
+  stroke: var(--white); stroke-width: 3px;
+  font-weight: 600; pointer-events: none;
+}
+
+/* 画布节点 */
+.cnode {
+  position: absolute; padding: 6px 14px; border-radius: var(--border-radius);
+  font-size: 12.5px; cursor: grab; user-select: none;
+  touch-action: none; white-space: nowrap; z-index: 3;
+  transition: box-shadow .15s;
+  max-width: 180px; overflow: hidden; text-overflow: ellipsis;
+}
+.cnode:hover { box-shadow: 0 2px 8px rgba(0,82,217,.25); }
+.cnode.person-node {
+  background: var(--blue); color: var(--white); border: 1.5px solid var(--blue);
+}
+.cnode.party-node {
+  background: var(--white); color: var(--blue); border: 1.5px solid var(--blue);
+}
+.cnode.selected { outline: 2px dashed #ff9800; outline-offset: 2px; }
+.cnode .del-x {
+  position: absolute; top: -6px; right: -6px; width: 18px; height: 18px;
+  display: none; align-items: center; justify-content: center;
+  background: #e74c3c; color: #fff; border-radius: 50%;
+  font-size: 11px; cursor: pointer; z-index: 5; line-height: 1;
+}
+.cnode:hover .del-x { display: flex; }
+
+/* 拖拽幽灵 */
+.drag-ghost {
+  position: fixed; pointer-events: none; z-index: 9999;
+  padding: 6px 14px; border-radius: var(--border-radius); font-size: 12.5px;
+  opacity: .85; transform: translate(-50%, -50%);
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+}
+.drag-ghost.ghost-person { background: var(--blue); color: var(--white); border: 1.5px solid var(--blue); }
+.drag-ghost.ghost-party { background: var(--white); color: var(--blue); border: 1.5px solid var(--blue); }
+
+/* —— 角色选择弹窗 —— */
+.popup {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  z-index: 10000; background: var(--white); border: 2px solid var(--blue);
+  border-radius: 10px; padding: 20px 26px; box-shadow: 0 8px 32px rgba(0,82,217,.3);
+  text-align: center;
+}
+.popup p { font-size: 15px; color: var(--blue); margin-bottom: 14px; font-weight: 600; }
+.popup-btns { display: flex; gap: 8px; justify-content: center; }
+.popup-btns button {
+  padding: 7px 18px; border: 1.5px solid var(--blue); border-radius: var(--border-radius);
+  font-size: 13px; cursor: pointer; background: var(--white); color: var(--blue);
+  transition: all .15s;
+}
+.popup-btns button:hover, .popup-btns button[data-role="A"]:hover,
+.popup-btns button[data-role="B"]:hover {
+  background: var(--blue); color: var(--white);
+}
+.popup-btns .btn-cancel { color: #888; border-color: #ccc; }
+.popup.hidden { display: none; }
+
+.dropdown {
+  position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+  margin-bottom: 6px; background: var(--white); border: 1.5px solid var(--blue);
+  border-radius: var(--border-radius); overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  z-index: 9; min-width: 130px;
+}
+.dropdown a {
+  display: block; padding: 10px 22px; color: var(--blue);
+  font-size: 14px; text-decoration: none;
+}
+.dropdown a:hover { background: var(--light-gray); }
+.dropdown.hidden { display: none; }
+
+/* —— 规则冲突弹窗 —— */
+.conflict-popup {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  z-index: 20000; background: var(--white); border: 2px solid #e74c3c;
+  border-radius: 10px; padding: 20px 26px; box-shadow: 0 8px 32px rgba(0,0,0,.2);
+  text-align: center; max-width: 420px;
+}
+.conflict-popup .cp-close {
+  position: absolute; top: 8px; right: 12px; font-size: 20px; cursor: pointer;
+  color: #999; line-height: 1; padding: 4px;
+}
+.conflict-popup .cp-close:hover { color: #e74c3c; }
+.conflict-popup p { font-size: 14px; color: var(--dark-gray); margin-bottom: 14px; line-height: 1.6; }
+.conflict-popup .cp-btn {
+  padding: 7px 24px; background: var(--blue); color: var(--white);
+  border: none; border-radius: var(--border-radius); cursor: pointer;
+  font-size: 13px;
+}
+.conflict-popup .cp-btn:hover { opacity: .88; }
+.conflict-popup.hidden { display: none; }
+
+/* —— Toast —— */
+.toast {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  z-index: 20000; background: rgba(44,62,80,.92); color: #fff;
+  padding: 10px 22px; border-radius: 8px; font-size: 13px;
+  pointer-events: none; transition: opacity .3s;
+}
+.toast.hidden { opacity: 0; pointer-events: none; }
+
+
+/* ==================== 界面2：人员视图 ==================== */
+.view-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; background: var(--blue); color: var(--white);
+  border-bottom: 3px solid var(--blue);
+}
+.view-header h2 { font-size: 17px; letter-spacing: 1px; }
+.back-link { cursor: pointer; font-size: 13px; opacity: .85; }
+.back-link:hover { opacity: 1; text-decoration: underline; }
+
+.person-list { max-width: 900px; margin: 0 auto; padding: 16px; display: flex; gap: 16px; }
+
+/* 图例列 */
+.view-legend {
+  flex-shrink: 0; width: 96px; padding-top: 8px;
+  display: flex; flex-direction: column; gap: 16px; align-items: flex-start;
+}
+.legend-item {
+  display: block; padding: 5px 14px; border-radius: 4px;
+  font-size: 12px; white-space: nowrap;
+}
+.legend-item.role-a {
+  background: var(--blue); color: var(--white); border: 1.5px solid var(--blue);
+}
+.legend-item.role-b {
+  background: var(--white); color: var(--blue); border: 1.5px solid var(--blue);
+}
+
+.person-content { flex: 1; min-width: 0; }
+
+.person-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-bottom: 1px solid #eee; cursor: default;
+  touch-action: none; user-select: none;
+}
+.person-row.dragging { opacity: .45; }
+.person-name {
+  font-size: 15px; color: var(--blue); font-weight: 600;
+  cursor: pointer; min-width: 160px; padding-top: 2px;
+}
+.person-parties {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  transition: max-height .25s ease; overflow: hidden;
+}
+.person-parties.collapsed { max-height: 0 !important; }
+
+.party-chip {
+  display: inline-block; padding: 4px 10px; border-radius: 4px;
+  font-size: 12.5px; cursor: pointer; border: 1.5px solid var(--blue);
+  transition: background .15s, color .15s;
+}
+.party-chip.role-a {
+  background: var(--blue); color: var(--white); border-color: var(--blue);
+}
+.party-chip.role-b {
+  background: var(--white); color: var(--blue); border-color: var(--blue);
+}
+.party-chip:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,82,217,.2); }
+
+/* 无对接方提示 */
+.no-match-hint {
+  font-size: 12px; color: #aaa; padding-top: 3px; font-style: italic;
+}
+
+.drag-handle {
+  cursor: grab; color: #bbb; font-size: 16px; padding: 2px 4px;
+  user-select: none; touch-action: none;
+}
+
+
+/* ==================== 界面3：对接方视图 ==================== */
+.party-list { max-width: 900px; margin: 0 auto; padding: 16px; display: flex; gap: 16px; }
+
+.party-content { flex: 1; min-width: 0; }
+
+.party-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-bottom: 1px solid #eee;
+  touch-action: none; user-select: none;
+}
+.party-row.dragging { opacity: .45; }
+.party-header {
+  font-size: 15px; color: var(--blue); font-weight: 600;
+  cursor: pointer; display: inline-block; margin-bottom: 6px;
+}
+.party-persons {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  transition: max-height .25s ease; overflow: hidden;
+}
+.party-persons.collapsed { max-height: 0 !important; }
+.person-chip {
+  display: inline-block; padding: 4px 10px; border-radius: 4px;
+  font-size: 12.5px; cursor: pointer; border: 1.5px solid var(--blue);
+  transition: background .15s, color .15s;
+}
+.person-chip.role-a {
+  background: var(--blue); color: var(--white); border-color: var(--blue);
+}
+.person-chip.role-b {
+  background: var(--white); color: var(--blue); border-color: var(--blue);
+}
+.person-chip:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,82,217,.2); }
+
+
+/* —— Tooltip（悬浮信息） —— */
+.tooltip {
+  position: fixed; z-index: 15000; pointer-events: none;
+  background: rgba(60,70,85,.94); color: #fff;
+  padding: 7px 12px; border-radius: 6px; font-size: 12px;
+  max-width: 280px; word-break: break-all;
+  box-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+.tooltip.hidden { display: none; }
+
+
+/* ==================== 响应式适配 ==================== */
+
+/* 平板 / 小屏电脑 */
+@media (max-width: 800px) {
+  .three-col { grid-template-columns: 1fr; gap: 12px; }
+  .panel-title, .view-title { display: block; text-align: center; }
+  .canvas-inner { width: 100%; }
+}
+
+/* 手机 / 华为手机 */
+@media (max-width: 520px) {
+  .screen1-container { padding: 10px 8px 30px; }
+  .input-section { flex-direction: column; align-items: stretch; }
+  #inp-name, #sel-category, .btn-primary { width: 100%; }
+  .three-col { grid-template-columns: 1fr; }
+  .panel-title, .view-title { font-size: 14px; padding: 5px 16px; }
+  .panel-item { font-size: 12px; padding: 5px 24px 5px 10px; }
+  /* 触屏无 hover，删除按钮始终显示 */
+  .panel-item .del-x { display: flex; }
+  .canvas-inner { width: 100%; }
+  .cnode { font-size: 11.5px; padding: 5px 10px; max-width: 140px; }
+  .person-name { min-width: auto; font-size: 14px; }
+  .person-row, .party-row { padding: 8px 6px; }
+  .view-header h2 { font-size: 15px; }
+  .popup { padding: 16px 18px; width: 90vw; }
+  .popup-btns button { padding: 6px 12px; font-size: 12px; }
+}
+
+
+/* ==================== 界面：表格编辑 ==================== */
+
+.table-edit-container {
+  display: flex;
+  height: calc(100vh - 48px);
+  overflow: hidden;
+}
+
+/* ---- 左侧栏 ---- */
+.table-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  border-right: 1px solid #e0e5ec;
+  background: #f8f9fb;
+  overflow-y: auto;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sidebar-divider {
+  height: 1px;
+  background: #e0e5ec;
+  margin: 2px 0;
+}
+.section-title {
+  font-size: 14px;
+  color: var(--white);
+  font-weight: 700;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  background: var(--blue);
+  border: 1.5px solid var(--blue);
+  border-radius: var(--border-radius);
+  text-align: center;
+  letter-spacing: 1px;
+}
+.sidebar-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sidebar-input-row input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border: 1.5px solid var(--blue);
+  border-radius: var(--border-radius);
+  font-size: 13px;
+  color: var(--blue);
+  background: var(--white);
+  outline: none;
+}
+.sidebar-input-row input::placeholder { color: #99b3e8; }
+.btn-sm {
+  height: 34px;
+  padding: 0 14px;
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.btn-sm:hover { opacity: .88; }
+
+.sidebar-person-list, .sidebar-party-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: var(--blue);
+  background: var(--white);
+  border: 1.5px solid var(--blue);
+  border-radius: var(--border-radius);
+  cursor: grab;
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: box-shadow .15s;
+}
+.sidebar-item:hover { box-shadow: 0 1px 6px rgba(0,82,217,.18); }
+.sidebar-item.dragging-src { opacity: .3; }
+.sidebar-item.party-ref { cursor: default; }
+.sidebar-item .item-name { overflow: hidden; text-overflow: ellipsis; }
+.sidebar-item .item-del {
+  flex-shrink: 0;
+  cursor: pointer;
+  font-size: 15px;
+  color: #c0c7d2;
+  line-height: 1;
+  margin-left: 6px;
+  transition: color .15s;
+}
+.sidebar-item:hover .item-del { color: #e74c3c; }
+.sidebar-item .item-del:hover { color: #c0392b; }
+
+/* ---- 右侧表格 ---- */
+.table-main {
+  flex: 1;
+  overflow: auto;
+  padding: 20px 24px;
+  background: var(--white);
+  position: relative;
+}
+.edit-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 520px;
+}
+.edit-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--blue);
+  color: var(--white);
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  border: 2px solid var(--blue);
+}
+.edit-table thead th.col-handle {
+  width: 36px;
+  padding: 10px 4px;
+}
+.edit-table thead th.col-party {
+  width: 34%;
+  text-align: left;
+}
+.edit-table thead th.col-a,
+.edit-table thead th.col-b {
+  width: 28%;
+}
+.edit-table tbody td {
+  padding: 8px 10px;
+  border: 1px solid #e0e5ec;
+  vertical-align: middle;
+}
+.edit-table tbody td.td-party {
+  font-size: 14px;
+  color: var(--blue);
+  font-weight: 600;
+  background: #fcfdfe;
+}
+.edit-table tbody td.td-handle {
+  width: 36px;
+  padding: 4px;
+  text-align: center;
+  border: 1px solid #e0e5ec;
+  vertical-align: middle;
+  background: #fafbfc;
+  cursor: grab;
+}
+.party-name-text {
+  flex: 1;
+}
+.party-row-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: transparent;
+  color: #c4cdd8;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all .15s;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+.party-row-del:hover {
+  background: #e74c3c;
+  color: #fff;
+}
+.edit-table tbody tr:hover td {
+  background: #f5f8ff;
+}
+.edit-table tbody tr.edit-table-row {
+  cursor: default;
+  transition: none;
+}
+.edit-table tbody tr.edit-table-row.dragging {
+  opacity: 0.85;
+  background: #eef3ff;
+}
+
+/* -- 拖放区域（内层 div） -- */
+.drop-zone {
+  height: 44px;
+  border: 2px dashed #d4dae3;
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bcc4d2;
+  font-size: 12px;
+  transition: all .2s;
+}
+.drop-zone.drag-over {
+  border-color: var(--blue);
+  background: rgba(0,82,217,.05);
+  color: var(--blue);
+}
+
+/* 表格整体作为对接方拖放目标 */
+.table-main.drag-over-table {
+  outline: 3px dashed var(--blue);
+  outline-offset: -4px;
+  background: rgba(0,82,217,.04);
+}
+
+/* -- 人员chip（表格内） -- */
+.cell-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.cell-chip.role-a {
+  background: var(--blue);
+  color: var(--white);
+  border: 1.5px solid var(--blue);
+  font-weight: 700;
+}
+.cell-chip.role-b {
+  background: var(--white);
+  color: var(--blue);
+  border: 1.5px solid var(--blue);
+  font-weight: 300;
+}
+.cell-chip .chip-x {
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  opacity: .7;
+}
+.cell-chip .chip-x:hover { opacity: 1; }
+.cell-chip.role-a .chip-x { color: rgba(255,255,255,.8); }
+.cell-chip.role-b .chip-x { color: var(--blue); }
+
+/* -- 表格空状态 -- */
+.table-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #b0b8c4;
+  font-size: 14px;
+}
+.table-empty p { margin: 4px 0; }
+
+/* -- 撤销按钮 -- */
+.btn-undo {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 6px 14px;
+  border: 1px solid #555;
+  border-radius: var(--border-radius);
+  background: #555;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  z-index: 10;
+}
+.btn-undo:hover:not(:disabled) {
+  background: #333;
+  border-color: #333;
+}
+.btn-undo:disabled {
+  background: #e0e0e0;
+  border-color: #d0d0d0;
+  color: #c0c0c0;
+  cursor: not-allowed;
+}
+
+/* -- 表格导出按钮 -- */
+.table-download {
+  position: absolute;
+  bottom: 14px;
+  right: 110px;
+  z-index: 10;
+}
+.table-download .download-menu {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 6px;
+  top: auto;
+}
+#btn-table-dl {
+  background: #0052D9;
+  border-color: #0052D9;
+}
+#btn-table-dl:hover {
+  background: #003da5;
+  border-color: #003da5;
+}
+
+/* ==================== 底部导航栏 ==================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: var(--white);
+  border-top: 2px solid var(--blue);
+  display: flex;
+  z-index: 500;
+  box-shadow: 0 -2px 8px rgba(0,0,0,.06);
+}
+.nav-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--blue);
+  background: var(--white);
+  border: none;
+  cursor: pointer;
+  transition: all .2s;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+.nav-btn.active {
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 700;
+}
+.nav-btn:not(:last-child) {
+  border-right: 1px solid #e0e5ec;
+}
+.nav-btn:hover:not(.active) {
+  background: #f0f3f8;
+}
+
+/* 底部导航占位 */
+.screen { padding-bottom: 56px; }
+
+@media (max-width: 800px) {
+  .table-edit-container { flex-direction: column; height: auto; }
+  .table-sidebar {
+    width: 100%;
+    max-height: 260px;
+    border-right: none;
+    border-bottom: 1px solid #e0e5ec;
+    flex-shrink: 0;
+    padding: 12px 12px;
+    gap: 10px;
+  }
+  .sidebar-divider { margin: 0; }
+  .table-main { padding: 12px 8px; }
+  .sidebar-person-list, .sidebar-party-list { max-height: 130px; flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  .sidebar-item { font-size: 12px; padding: 5px 8px; }
+}
+@media (max-width: 520px) {
+  .bottom-nav { height: 42px; }
+  .nav-btn { font-size: 12px; letter-spacing: 0; }
+  .table-edit-container { height: calc(100vh - 42px); }
+  .section-title { font-size: 12px; padding: 4px 8px; }
+}
+
+/* ── 手机端编辑界面优化 ── */
+@media (max-width: 600px) {
+  .screen1-container { padding: 8px 6px 40px; }
+  .input-section { gap: 6px; margin-bottom: 10px; padding-bottom: 10px; }
+  #inp-name { height: 34px; font-size: 13px; min-width: 120px; }
+  #sel-category { height: 34px; font-size: 13px; }
+
+  /* 表格 */
+  .edit-table thead th { font-size: 12px; padding: 6px 4px; }
+  .edit-table td { padding: 5px 4px; font-size: 12px; }
+  .col-handle { width: 24px; }
+  .drop-zone { min-height: 36px; }
+  .cell-chip { font-size: 11px; padding: 3px 8px; }
+  .cell-chip .chip-x { font-size: 11px; padding: 0 4px; }
+
+  /* 底部按钮 */
+  .table-download { bottom: 8px; right: 80px; }
+  #btn-undo { bottom: 8px; right: 8px; font-size: 12px; padding: 5px 10px; }
+  #btn-table-dl { font-size: 12px; padding: 5px 10px; }
+
+  /* 导航栏 */
+  .bottom-nav { gap: 0; }
+  .nav-btn { font-size: 11px; padding: 6px 4px; }
+}
+
+/* ── 手机端可视化/人员/对接方视图 ── */
+@media (max-width: 600px) {
+  .view-header { padding: 8px 10px; }
+  .view-header h2 { font-size: 14px; }
+  .back-link { font-size: 11px; }
+  .cnode { font-size: 11px; padding: 4px 8px; max-width: 120px; }
+  .person-name { min-width: auto; font-size: 13px; }
+  .panel-title, .view-title { font-size: 13px; padding: 4px 12px; }
+  .panel-item { font-size: 11px; padding: 4px 20px 4px 8px; }
+  .popup-btns button { padding: 6px 10px; font-size: 11px; }
+  .popup { padding: 14px 16px; max-width: 90vw; }
+  .toast { font-size: 12px; padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== 界面：表格编辑（编辑首页） ========== -->
+<div id="screen-edit" class="screen active">
+  <div class="table-edit-container">
+    <!-- 左侧：人员/对接方管理面板 -->
+    <div class="table-sidebar">
+
+      <!-- 人员区 -->
+      <div class="sidebar-section">
+        <div class="section-title w7">人员</div>
+        <div class="sidebar-input-row">
+          <input type="text" id="edit-inp-person" placeholder="输入人员名称..." class="w3">
+          <button id="edit-btn-add-person" class="btn-sm w7">添加</button>
+        </div>
+        <div class="sidebar-person-list" id="edit-person-list"></div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- 对接方区 -->
+      <div class="sidebar-section">
+        <div class="section-title w7">对接方</div>
+        <div class="sidebar-input-row">
+          <input type="text" id="edit-inp-party" placeholder="输入对接方名称..." class="w3">
+          <button id="edit-btn-add-party" class="btn-sm w7">添加</button>
+        </div>
+        <div class="sidebar-party-list" id="edit-party-list"></div>
+      </div>
+
+    </div>
+
+    <!-- 右侧：编辑表格 -->
+    <div class="table-main">
+      <table class="edit-table">
+        <thead>
+          <tr>
+            <th class="col-handle"></th>
+            <th class="col-party w7">对接方</th>
+            <th class="col-a w7">A角</th>
+            <th class="col-b w3">B角</th>
+          </tr>
+        </thead>
+        <tbody id="edit-table-body"></tbody>
+      </table>
+      <div class="table-empty" id="table-empty-hint">
+        <p>暂无对接方数据</p>
+        <p>请从左侧拖拽对接方到此处，或在左侧添加对接方</p>
+      </div>
+      <!-- 撤销按钮 -->
+      <button id="btn-undo" class="btn-undo" title="撤销上一步操作" disabled>↩ 撤销</button>
+      <!-- 下载按钮 -->
+      <div class="table-download">
+        <button id="btn-table-dl" class="btn-undo" title="下载表格">下载</button>
+        <div id="table-dl-menu" class="download-menu hidden">
+          <button data-act="png">导出为图片 (PNG)</button>
+          <button data-act="excel">导出为 Excel (CSV)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /#screen-edit -->
+
+<!-- ========== 界面1：创建与信息统计 ========== -->
+<div id="screen1" class="screen">
+  <div class="screen1-container">
+
+    <!-- 上半部分：输入区 -->
+    <section class="input-section">
+      <input type="text" id="inp-name" placeholder="请输入你所要创建的人员名/对接方..." class="w3">
+      <select id="sel-category" class="w3">
+        <option value="">— 选择分类 —</option>
+        <option value="person">员工</option>
+        <option value="party">对接方</option>
+      </select>
+      <button id="btn-create" class="btn-primary w7">创建</button>
+    </section>
+
+    <!-- 中部+下部整体：三列（人员 / 对接方 / 视图+按钮） -->
+    <div class="three-col">
+
+      <!-- 左列：人员 -->
+      <div class="col col-person">
+        <div class="panel-title w7">人员</div>
+        <div id="panel-persons" class="panel-list"></div>
+      </div>
+
+      <!-- 中列：对接方 -->
+      <div class="col col-party">
+        <div class="panel-title w7">对接方</div>
+        <div id="panel-parties" class="panel-list"></div>
+      </div>
+
+      <!-- 右列：视图（预览画布 + 生成按钮） -->
+      <div class="col col-view">
+        <div class="view-head">
+          <div class="view-title w7">视图</div>
+          <button id="btn-align" class="btn-align w7">对齐</button>
+          <div class="head-btns">
+            <button id="btn-download" class="btn-tool w7">下载</button>
+            <button id="btn-split" class="btn-split w7">分列</button>
+          </div>
+          <div id="download-menu" class="download-menu hidden">
+            <button data-act="png">下载 PNG</button>
+            <button data-act="jpg">下载 JPG</button>
+            <button data-act="print">打印</button>
+          </div>
+        </div>
+        <section class="canvas-wrap">
+          <svg id="canvas-lines"></svg>
+          <div id="canvas-nodes"></div>
+          <div id="role-popup" class="popup hidden"><p>选择角色</p><div class="popup-btns"><button data-role="A">A角</button><button data-role="B">B角</button><button class="btn-cancel">取消</button></div></div>
+        </section>
+      </div>
+    </div><!-- /.three-col -->
+
+  </div><!-- /.screen1-container -->
+
+  <!-- 规则冲突弹窗 -->
+  <div id="conflict-popup" class="conflict-popup hidden">
+    <span class="cp-close" onclick="hideConflictPopup()">×</span>
+    <p id="conflict-msg"></p>
+    <button class="cp-btn" onclick="hideConflictPopup()">知道了</button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+</div><!-- /#screen1 -->
+
+
+<!-- ========== 界面2：人员视图 ========== -->
+<div id="screen2" class="screen">
+  <div class="view-header">
+    <span class="back-link">← 返回</span>
+    <h2>人员视图</h2>
+  </div>
+  <div class="person-list" id="person-list"></div>
+</div><!-- /#screen2 -->
+
+
+<!-- ========== 界面3：对接方视图 ========== -->
+<div id="screen3" class="screen">
+  <div class="view-header">
+    <span class="back-link">← 返回</span>
+    <h2>对接方视图</h2>
+  </div>
+  <div class="party-list" id="party-list"></div>
+</div><!-- /#screen3 -->
+
+
+<!-- Tooltip -->
+<div id="tooltip" class="tooltip hidden"></div>
+<div id="tooltip2" class="tooltip hidden"></div>
+
+
+<script>
+/* ============================================
+   可持续发展中心-AB角视图 — 交互逻辑（内联）
+   ============================================ */
+
+// ── 默认数据 ──────────────────────────────
+
+const DEFAULT_PERSONNEL = [
+  { id:'p_cuixia',     alias:'张翠侠',   name:'张翠侠' },
+  { id:'p_biyan',      alias:'毕严',     name:'毕严' },
+  { id:'p_haisenchen', alias:'陈海生',   name:'陈海生' },
+  { id:'p_chumli',     alias:'李纯',     name:'李纯' },
+  { id:'p_dantongcui', alias:'崔丹彤',   name:'崔丹彤' },
+  { id:'p_pangzijing', alias:'庞子婧',   name:'庞子婧' },
+  { id:'p_yugong',     alias:'龚宇',     name:'龚宇' },
+  { id:'p_zhan',       alias:'詹思微',   name:'詹思微' }
+];
+
+const DEFAULT_PARTIES = [
+  { id:'o_minzheng', name:'民政部' },
+  { id:'o_fulian',   name:'全国妇联' },
+  { id:'o_tongzhan', name:'中央统战部' },
+  { id:'o_gongshang', name:'全国工商联' },
+  { id:'o_nongye',   name:'农业农村部' },
+  { id:'o_renshe',   name:'人社部' },
+  { id:'o_dizhen',   name:'应急管理部（国家地震局）' },
+  { id:'o_ditu',     name:'自然资源部（地图合规项目）' },
+  { id:'o_shehui',   name:'中央社会工作部' },
+  { id:'o_lincao',   name:'自然资源部（国家林草局及其他）' },
+  { id:'o_huanjing', name:'生态环境部' },
+  { id:'o_shuili',   name:'水利部' },
+  { id:'o_jiebu',    name:'政府公益捐步捐书项目' },
+  { id:'o_cishan',   name:'中国慈善联合会' }
+];
+
+// 名称映射：匹配信息中可能使用全称，映射到标准party id
+const PARTY_NAME_MAP = {
+  '民政部':'o_minzheng',
+  '全国妇联':'o_fulian',
+  '中央社会工作部':'o_shehui',
+  '中央统战部':'o_tongzhan',
+  '全国工商联':'o_gongshang',
+  '农业农村部':'o_nongye',
+  '人社部':'o_renshe',
+  '人力资源和社会保障部':'o_renshe',
+  '应急管理部（国家地震局）':'o_dizhen',
+  '应急管理部':'o_dizhen',
+  '自然资源部（地图合规项目）':'o_ditu',
+  '自然资源部地图合规项目':'o_ditu', // 旧简称兼容
+  '自然资源部地图合规':'o_ditu',
+  '自然资源部（国家林草局及其他）':'o_lincao',
+  '自然资源部（国家林草局）':'o_lincao', // 旧名兼容
+  '生态环境部':'o_huanjing',
+  '水利部':'o_shuili',
+  '政府公益捐步捐书项目':'o_jiebu',
+  '中国慈善联合会':'o_cishan'
+};
+
+function pid(name) { return PARTY_NAME_MAP[name] || name; }
+
+// 默认匹配数据（按图片精准）
+const DEFAULT_MATCHES = [
+  // 民政部：陈海生A、詹思微B
+  { personId:'p_haisenchen', partyId:'o_minzheng', role:'A' },
+  { personId:'p_zhan',       partyId:'o_minzheng', role:'B' },
+
+  // 全国妇联：陈海生A、詹思微B
+  { personId:'p_haisenchen', partyId:'o_fulian',   role:'A' },
+  { personId:'p_zhan',       partyId:'o_fulian',   role:'B' },
+
+  // 中央社会工作部：崔丹彤A、李纯B
+  { personId:'p_dantongcui', partyId:'o_shehui',   role:'A' },
+  { personId:'p_chumli',     partyId:'o_shehui',   role:'B' },
+
+  // 中央统战部：毕严A、龚宇B
+  { personId:'p_biyan',      partyId:'o_tongzhan', role:'A' },
+  { personId:'p_yugong',     partyId:'o_tongzhan', role:'B' },
+
+  // 全国工商联：毕严A、龚宇B
+  { personId:'p_biyan',      partyId:'o_gongshang',role:'A' },
+  { personId:'p_yugong',     partyId:'o_gongshang',role:'B' },
+
+  // 农业农村部：李纯A、龚宇B
+  { personId:'p_chumli',     partyId:'o_nongye',   role:'A' },
+  { personId:'p_yugong',     partyId:'o_nongye',   role:'B' },
+
+  // 人社部：李纯A、崔丹彤B
+  { personId:'p_chumli',     partyId:'o_renshe',   role:'A' },
+  { personId:'p_dantongcui', partyId:'o_renshe',   role:'B' },
+
+  // 应急管理部（国家地震局）：李纯A、崔丹彤B
+  { personId:'p_chumli',     partyId:'o_dizhen',   role:'A' },
+  { personId:'p_dantongcui', partyId:'o_dizhen',   role:'B' },
+
+  // 自然资源部（地图合规项目）：李纯A、崔丹彤B
+  { personId:'p_chumli',     partyId:'o_ditu',     role:'A' },
+  { personId:'p_dantongcui', partyId:'o_ditu',     role:'B' },
+
+  // 自然资源部（国家林草局及其他）：龚宇A、李纯B
+  { personId:'p_yugong',     partyId:'o_lincao',   role:'A' },
+  { personId:'p_chumli',     partyId:'o_lincao',   role:'B' },
+
+  // 生态环境部：龚宇A、李纯B
+  { personId:'p_yugong',     partyId:'o_huanjing', role:'A' },
+  { personId:'p_chumli',     partyId:'o_huanjing', role:'B' },
+
+  // 水利部：龚宇A、李纯B
+  { personId:'p_yugong',     partyId:'o_shuili',   role:'A' },
+  { personId:'p_chumli',     partyId:'o_shuili',   role:'B' },
+
+  // 政府公益捐步捐书项目：张翠侠A、庞子婧B
+  { personId:'p_cuixia',     partyId:'o_jiebu',    role:'A' },
+  { personId:'p_pangzijing', partyId:'o_jiebu',    role:'B' },
+
+  // 中国慈善联合会：庞子婧A、张翠侠B
+  { personId:'p_pangzijing', partyId:'o_cishan',   role:'A' },
+  { personId:'p_cuixia',     partyId:'o_cishan',   role:'B' }
+];
+
+// ── 全局状态 ──────────────────────────────
+
+const DATA_VERSION = 6; // 数据版本号：修改默认数据后递增此值，旧缓存自动清除
+
+let STATE = null;
+
+function initState() {
+  let saved = null, savedVersion = null;
+  try { saved = localStorage.getItem('ab_data'); savedVersion = localStorage.getItem('ab_data_version'); } catch(e) {}
+  // 版本不匹配时清除旧缓存，使用新默认数据
+  if (saved && Number(savedVersion) === DATA_VERSION) {
+    try { STATE = JSON.parse(saved); } catch(e) {}
+  } else {
+    if (saved) { try { localStorage.removeItem('ab_data'); } catch(e) {} }
+    try { localStorage.setItem('ab_data_version', String(DATA_VERSION)); } catch(e) {}
+  }
+  if (!STATE) {
+    STATE = {
+      personnel: JSON.parse(JSON.stringify(DEFAULT_PERSONNEL)),
+      parties:   JSON.parse(JSON.stringify(DEFAULT_PARTIES)),
+      matches:   JSON.parse(JSON.stringify(DEFAULT_MATCHES)),
+      personOrder: DEFAULT_PERSONNEL.map(p=>p.id),
+      partyOrder:  DEFAULT_PARTIES.map(o=>o.id),
+      placedPersons: new Set(),
+      placedParties:  new Set(),
+      positions: {},  // refId → {x,y}
+      splitMode: false, // true=分列视图（A左/对接方中/B右）
+      tablePartyOrder: DEFAULT_PARTIES.map(o=>o.id), // 编辑表格的对接方顺序
+      tableParties: JSON.parse(JSON.stringify(DEFAULT_PARTIES)), // 编辑表格独立对接方数据
+      undoStack: [] // 编辑界面撤销历史（最多50步）
+    };
+    saveState();
+  } else {
+    // 确保集合字段存在
+    if (!STATE.placedPersons) STATE.placedPersons = new Set();
+    else if (!(STATE.placedPersons instanceof Set))
+      STATE.placedPersons = new Set(STATE.placedPersons);
+    if (!STATE.placedParties) STATE.placedParties = new Set();
+    else if (!(STATE.placedParties instanceof Set))
+      STATE.placedParties = new Set(STATE.placedParties);
+    if (!STATE.personOrder) STATE.personOrder = STATE.personnel.map(p=>p.id);
+    if (!STATE.partyOrder)  STATE.partyOrder  = STATE.parties.map(o=>o.id);
+    if (!STATE.positions) STATE.positions = {};
+    if (typeof STATE.splitMode !== 'boolean') STATE.splitMode = false;
+    if (!STATE.tablePartyOrder) STATE.tablePartyOrder = STATE.parties.map(o=>o.id);
+    if (!STATE.tableParties) STATE.tableParties = JSON.parse(JSON.stringify(STATE.parties));
+    if (!STATE.undoStack) STATE.undoStack = [];
+  }
+  // 归一化：所有人员英文前缀强制小写（兼容旧 localStorage 数据）
+  STATE.personnel.forEach(p => { if (p.alias) p.alias = p.alias.toLowerCase(); });
+}
+
+function saveState() {
+  // 序列化前将Set转数组
+  const copy = Object.assign({}, STATE, {
+    placedPersons: Array.from(STATE.placedPersons),
+    placedParties:  Array.from(STATE.placedParties)
+  });
+  try {
+    localStorage.setItem('ab_data', JSON.stringify(copy));
+  } catch(e) {
+    // 不再静默吞掉错误 — 让用户知道保存失败
+    console.error('数据保存失败：', e);
+    showToast('⚠️ 数据保存失败！浏览器可能限制了本地存储，请勿关闭页面');
+  }
+}
+
+// 检测 localStorage 是否可用（启动时调用一次）
+function checkStorage(showWarning) {
+  try {
+    const testKey = '__ab_storage_test__';
+    localStorage.setItem(testKey, '1');
+    localStorage.removeItem(testKey);
+    return true;
+  } catch(e) {
+    if (showWarning) {
+      alert(
+        '⚠️ 数据无法持久化！\n\n' +
+        '当前浏览器不允许此页面写入本地存储。\n' +
+        '修改的数据在刷新后会丢失。\n\n' +
+        '解决方案：\n' +
+        '1. 用 Chrome/Edge 打开此文件\n' +
+        '2. 或用本地服务器打开（命令行执行：\n' +
+        '   cd "' + (window.location.href.replace('file://','').split('/index.html')[0] || '.') + '"\n' +
+        '   python3 -m http.server 8080\n' +
+        '   然后访问 http://localhost:8080）\n' +
+        '3. 关闭隐私/无痕模式'
+      );
+    }
+    return false;
+  }
+}
+
+
+// ── 工具函数 ──────────────────────────────
+
+function $(sel) { return document.querySelector(sel); }
+function $$(sel) { return [...document.querySelectorAll(sel)]; }
+
+function findPerson(id) { return STATE.personnel.find(p => p.id === id); }
+function findParty(id)  { return STATE.parties.find(o => o.id === id); }
+function findTableParty(id)  { return STATE.tableParties ? STATE.tableParties.find(o => o.id === id) : null; }
+
+function getMatchesFor(personId) {
+  return STATE.matches.filter(m => m.personId === personId)
+    .sort((a,b)=> a.role.localeCompare(b.role)); // A before B
+}
+function getMatchesForParty(partyId) {
+  return STATE.matches.filter(m => m.partyId === partyId)
+    .sort((a,b)=> a.role.localeCompare(b.role));
+}
+
+/** 获取对接方的另一个对接人 */
+function getOtherContact(match) {
+  const samePartyMatches = getMatchesForParty(match.partyId).filter(
+    m => m.personId !== match.personId
+  );
+  if (samePartyMatches.length === 0) return null;
+  const otherMatch = samePartyMatches[0];
+  const p = findPerson(otherMatch.personId);
+  const roleLabel = otherMatch.role==='A'?'A角':otherMatch.role==='B'?'B角':'待定';
+  return p ? `${p.name}-${roleLabel}` : null;
+}
+
+/** 获取人员的所有A角对接方名称（用于对接方视图悬浮提示，包含当前部门） */
+function getOtherPartiesOfPerson(match) {
+  const aMatches = getMatchesFor(match.personId).filter(m => m.role === 'A');
+  if (aMatches.length === 0) return null;
+  const names = aMatches.map(m => {
+    const o = findParty(m.partyId);
+    return o ? o.name : m.partyId;
+  });
+  return names.join('、');
+}
+
+/** 对接方视图悬浮人物：返回" A角：xxx；B角：xxx "，无则写"无" */
+function getPersonRoleSummary(personId) {
+  const matches = getMatchesFor(personId);
+  const aNames = matches.filter(m => m.role === 'A').map(m => {
+    const o = findParty(m.partyId); return o ? o.name : m.partyId;
+  });
+  const bNames = matches.filter(m => m.role === 'B').map(m => {
+    const o = findParty(m.partyId); return o ? o.name : m.partyId;
+  });
+  const aStr = aNames.length ? aNames.join('、') : '无';
+  const bStr = bNames.length ? bNames.join('、') : '无';
+  return `A角：${aStr}；B角：${bStr}`;
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+}
+
+
+// ── 路由：hash 切换界面 ───────────────────
+
+function handleRoute() {
+  const hash = location.hash || '#screen-edit';
+  $$('.screen').forEach(s => s.classList.remove('active'));
+  if (hash.startsWith('#screen1')) {
+    $('#screen1').classList.add('active');
+    renderScreen1();
+    setNavActive('screen1');
+  } else if (hash.startsWith('#screen2')) {
+    $('#screen2').classList.add('active');
+    renderScreen2(hash.split(':')[1]);
+    setNavActive('screen2');
+  } else if (hash.startsWith('#screen4')) {
+    $('#screen3').classList.add('active');
+    renderScreen3(hash.split(':')[1]);
+    setNavActive('screen4');
+  } else {
+    $('#screen-edit').classList.add('active');
+    renderTableScreen();
+    setNavActive('screen-edit');
+  }
+}
+
+function setNavActive(id) {
+  $$('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.screen === id);
+  });
+}
+
+window.addEventListener('hashchange', handleRoute);
+
+
+// ══════════════════════════════════════════
+//              界面1：创建与统计画布
+// ══════════════════════════════════════════
+
+let activePersonId = null;
+let pendingConnect = null; // {personId, partyId, ghostX, ghostY}
+
+// 渲染面板 + 画布
+function renderScreen1() {
+  renderPanels();
+  if (STATE.splitMode) {
+    buildSplitCanvas();
+  } else {
+    buildCanvasFromState();
+  }
+  drawConnections();
+}
+
+// —— 面板渲染 ——
+function renderPanels() {
+  const pDiv = $('#panel-persons');
+  const oDiv = $('#panel-parties');
+  pDiv.innerHTML = ''; oDiv.innerHTML = '';
+
+  STATE.personnel.forEach(p => {
+    pDiv.appendChild(makePanelItem('person', p));
+  });
+  STATE.parties.forEach(o => {
+    oDiv.appendChild(makePanelItem('party', o));
+  });
+}
+
+function makePanelItem(type, data) {
+  const div = document.createElement('div');
+  div.className = 'panel-item w3';
+  div.dataset.type = type;
+  div.dataset.refId = data.id;
+  div.textContent = type === 'person' ? `${data.name}` : data.name;
+  div.title = type === 'person' ? `${data.name}` : data.name;
+
+  const x = document.createElement('span'); x.className = 'del-x'; x.textContent = '×';
+  x.addEventListener('click', e => { e.stopPropagation(); deletePanelItem(type, data.id); });
+  // 关键：点 x 时阻止冒泡，避免触发条目拖拽（setPointerCapture 会劫持 click 事件）
+  x.addEventListener('pointerdown', e => { e.stopPropagation(); });
+  div.appendChild(x);
+
+  // 拖拽开始
+  div.addEventListener('pointerdown', e => {
+    if (e.target.classList && e.target.classList.contains('del-x')) return;
+    startPanelDrag(e, type, data);
+  });
+  return div;
+}
+
+function deletePanelItem(type, id) {
+  if (type === 'person') {
+    STATE.personnel = STATE.personnel.filter(p => p.id !== id);
+    STATE.matches = STATE.matches.filter(m => m.personId !== id);
+    STATE.placedPersons.delete(id);
+    delete STATE.positions[id];
+    STATE.personOrder = STATE.personOrder.filter(pid => pid !== id);
+  } else {
+    STATE.parties = STATE.parties.filter(o => o.id !== id);
+    STATE.matches = STATE.matches.filter(m => m.partyId !== id);
+    STATE.placedParties.delete(id);
+    delete STATE.positions[id];
+  }
+  if (activePersonId === id) activePersonId = null;
+  saveState(); renderScreen1();
+}
+
+
+// —— 创建功能 ——
+$('#btn-create').addEventListener('click', () => {
+  const val = $('#inp-name').value.trim();
+  const cat = $('#sel-category').value;
+  if (!val) return showToast('请输入名称');
+  if (!cat) return showToast('请选择分类');
+
+  if (cat === 'person') {
+    // 格式支持 "alias（name）" 或纯文本
+    let alias = val, name = '';
+    const li = val.indexOf('（');
+    const ri = val.lastIndexOf('）');
+    if (li > -1 && ri > li) { alias=val.slice(0,li); name=val.slice(li+1,ri); }
+    alias = alias.toLowerCase();
+    const id = 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    STATE.personnel.push({id, alias, name:name||alias});
+    STATE.personOrder.push(id);
+  } else {
+    const id = 'o_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    STATE.parties.push({id, name:val});
+  }
+  saveState();
+  $('#inp-name').value = '';
+  $('#sel-category').value = '';
+  renderPanels();
+});
+
+
+// 一键对齐按钮
+$('#btn-align').addEventListener('click', () => { autoAlign(); });
+// 分列按钮：A角居左 / 对接方居中 / B角居右
+$('#btn-split').addEventListener('click', () => { splitColumns(); });
+
+// —— 视图下载 / 打印 ——
+const downloadBtn = $('#btn-download');
+const downloadMenu = $('#download-menu');
+downloadBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  downloadMenu.classList.toggle('hidden');
+});
+downloadMenu.querySelectorAll('button').forEach(b => {
+  b.addEventListener('click', () => {
+    const act = b.dataset.act;
+    downloadMenu.classList.add('hidden');
+    if (act === 'png') downloadImage('png');
+    else if (act === 'jpg') downloadImage('jpg');
+    else if (act === 'print') printCanvas();
+  });
+});
+document.addEventListener('click', e => {
+  if (e.target !== downloadBtn && !downloadBtn.contains(e.target) &&
+      !downloadMenu.contains(e.target)) {
+    downloadMenu.classList.add('hidden');
+  }
+});
+
+function roundRect(ctx, x, y, w, h, r) {
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+// 将当前“视图”画布（人员 / 对接方 / 连线 / AB角色）渲染到离屏 canvas，返回 {dataURL,mime}
+// 画布长宽无限制：按所有节点与连线的实际边界裁切，超出可视区域也会被完整包含
+function exportCanvasImage(format) {
+  const inner = $('.canvas-inner');
+  if (!inner) { showToast('画布为空，无法导出'); return null; }
+  const nodeEls = $$('.canvas-inner .cnode');
+  const lineEls = $$('#canvas-lines line');
+  const textEls = $$('#canvas-lines text');
+  const circEls = $$('#canvas-lines circle');
+  if (!nodeEls.length && !lineEls.length) { showToast('画布为空，无法导出'); return null; }
+
+  const innerRect = inner.getBoundingClientRect();
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  const add = (x, y) => { if (x < minX) minX = x; if (y < minY) minY = y; if (x > maxX) maxX = x; if (y > maxY) maxY = y; };
+
+  nodeEls.forEach(el => {
+    const r = el.getBoundingClientRect();
+    const x = r.left - innerRect.left, y = r.top - innerRect.top, w = r.width, h = r.height;
+    add(x, y); add(x + w, y + h);
+    el._lx = x; el._ly = y; el._lw = w; el._lh = h;
+  });
+  lineEls.forEach(l => {
+    add(parseFloat(l.getAttribute('x1')), parseFloat(l.getAttribute('y1')));
+    add(parseFloat(l.getAttribute('x2')), parseFloat(l.getAttribute('y2')));
+  });
+  textEls.forEach(t => { add(parseFloat(t.getAttribute('x')), parseFloat(t.getAttribute('y'))); });
+  circEls.forEach(c => { add(parseFloat(c.getAttribute('cx')), parseFloat(c.getAttribute('cy'))); });
+
+  const PAD = 30, scale = 2;
+  const W = (maxX - minX) + PAD * 2;
+  const H = (maxY - minY) + PAD * 2;
+  const ox = PAD - minX, oy = PAD - minY;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(W * scale));
+  canvas.height = Math.max(1, Math.round(H * scale));
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale, scale);
+
+  // 白底（JPG 无透明通道，也保证视觉一致）
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  // 连线
+  ctx.lineWidth = 1.8;
+  ctx.strokeStyle = '#0052D9';
+  lineEls.forEach(l => {
+    const x1 = parseFloat(l.getAttribute('x1')) + ox, y1 = parseFloat(l.getAttribute('y1')) + oy;
+    const x2 = parseFloat(l.getAttribute('x2')) + ox, y2 = parseFloat(l.getAttribute('y2')) + oy;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  });
+  // 端点圆
+  circEls.forEach(c => {
+    const cx = parseFloat(c.getAttribute('cx')) + ox, cy = parseFloat(c.getAttribute('cy')) + oy;
+    ctx.beginPath(); ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#0052D9'; ctx.fill();
+  });
+  // 角色标签（A角 / B角）
+  ctx.fillStyle = '#0052D9';
+  ctx.textAlign = 'middle';
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = '600 11px "PingFang SC","Microsoft YaHei",sans-serif';
+  textEls.forEach(t => {
+    ctx.fillText(t.textContent, parseFloat(t.getAttribute('x')) + ox, parseFloat(t.getAttribute('y')) + oy);
+  });
+
+  // 节点
+  nodeEls.forEach(el => {
+    const x = el._lx + ox, y = el._ly + oy, w = el._lw, h = el._lh;
+    const cs = getComputedStyle(el);
+    const radius = parseFloat(cs.borderRadius) || 6;
+    const r = Math.min(radius, h / 2);
+    ctx.fillStyle = cs.backgroundColor || '#0052D9';
+    roundRect(ctx, x, y, w, h, r); ctx.fill();
+    if (cs.borderTopWidth && parseFloat(cs.borderTopWidth) > 0) {
+      ctx.lineWidth = parseFloat(cs.borderTopWidth) || 1.5;
+      ctx.strokeStyle = cs.borderTopColor || '#0052D9';
+      roundRect(ctx, x, y, w, h, r); ctx.stroke();
+    }
+    const label = (el.title || el.textContent).replace('×', '').trim();
+    ctx.fillStyle = cs.color || '#ffffff';
+    ctx.font = `${cs.fontWeight || 400} ${cs.fontSize || '12.5px'} ${cs.fontFamily || 'sans-serif'}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, x + w / 2, y + h / 2 + 0.5);
+  });
+
+  const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
+  return { dataURL: canvas.toDataURL(mime, 0.92), mime };
+}
+
+function downloadImage(format) {
+  const res = exportCanvasImage(format);
+  if (!res) return;
+  const ext = format === 'jpg' ? 'jpg' : 'png';
+  const a = document.createElement('a');
+  a.href = res.dataURL;
+  a.download = `AB角视图_${new Date().toISOString().slice(0, 10)}.${ext}`;
+  document.body.appendChild(a); a.click(); a.remove();
+  showToast(`已下载 ${ext.toUpperCase()} 图片`);
+}
+
+function printCanvas() {
+  const res = exportCanvasImage('png');
+  if (!res) return;
+  const w = window.open('', '_blank');
+  if (!w) { showToast('浏览器拦截了打印窗口，请允许弹出后重试'); return; }
+  w.document.open();
+  w.document.write(
+    '<!DOCTYPE html><html><head><meta charset="utf-8"><title>AB角视图打印</title>' +
+    '<style>@page{margin:10mm;}body{margin:0;display:flex;justify-content:center;}' +
+    'img{max-width:100%;height:auto;display:block;}</style></head><body>' +
+    '<img src="' + res.dataURL + '" onload="setTimeout(function(){window.print();},300)">' +
+    '</body></html>'
+  );
+  w.document.close();
+}
+
+// 返回按钮
+$$('.back-link').forEach(b => b.addEventListener('click', () => { location.hash = '#screen-edit'; }));
+
+
+// ══════════════════════════════════════════
+//           画布：拖拽系统 (pointer events)
+// ══════════════════════════════════════════
+
+let drag = null; // 统一拖拽状态对象
+
+function startPanelDrag(e, type, data) {
+  if (e.button !== 0 && e.pointerType === 'mouse') return;
+  e.preventDefault();
+  const el = e.currentTarget;
+  el.setPointerCapture(e.pointerId);
+
+  const label = type === 'person' ? `${data.name}` : data.name;
+  const ghost = document.createElement('div');
+  ghost.className = `drag-ghost ghost-${type}`;
+  ghost.textContent = label;
+  document.body.appendChild(ghost);
+
+  drag = {
+    kind: 'panel', type, refId: data.id, label,
+    ghost, startX: e.clientX, startY: e.clientY,
+    moved: false, pointerId: e.pointerId, sourceEl: el
+  };
+  moveGhostToPointer(e);
+
+  document.addEventListener('pointermove', onPointerMove);
+  document.addEventListener('pointerup', onPointerUp);
+  document.addEventListener('pointercancel', onPointerUp);
+}
+
+function moveGhostToPointer(e) {
+  if (drag?.ghost) {
+    drag.ghost.style.left = e.clientX + 'px';
+    drag.ghost.style.top = e.clientY + 'px';
+  }
+}
+
+function onPointerMove(e) {
+  if (!drag) return;
+  moveGhostToPointer(e);
+  if (Math.abs(e.clientX - drag.startX) > 4 || Math.abs(e.clientY - drag.startY) > 4) {
+    drag.moved = true;
+  }
+}
+
+function onPointerUp(e) {
+  if (!drag) return;
+  document.removeEventListener('pointermove', onPointerMove);
+  document.removeEventListener('pointerup', onPointerUp);
+  document.removeEventListener('pointercancel', onPointerUp);
+
+  if (drag.kind === 'panel' && drag.sourceEl) {
+    try { drag.sourceEl.releasePointerCapture(drag.pointerId); } catch(_){}
+  }
+  if (drag.ghost) drag.ghost.remove();
+
+  if (drag.kind === 'panel' && drag.moved) {
+    // 判断是否落在画布上
+    const canvasRect = $('.canvas-wrap').getBoundingClientRect();
+    if (
+      e.clientX >= canvasRect.left && e.clientX <= canvasRect.right &&
+      e.clientY >= canvasRect.top && e.clientY <= canvasRect.bottom
+    ) {
+      handleDropOnCanvas(drag.type, drag.refId, e.clientX - canvasRect.left, e.clientY - canvasRect.top);
+    }
+  }
+
+
+  drag = null;
+}
+
+// 处理拖放到画布上
+function handleDropOnCanvas(type, refId, relX, relY) {
+  if (type === 'person') {
+    // 放置人员节点
+    STATE.placedPersons.add(refId);
+    if (!STATE.positions[refId]) STATE.positions[refId] = { x: Math.max(10, relX - 60), y: Math.max(5, relY - 18) };
+    activePersonId = refId;
+    saveState();
+    if (STATE.splitMode) {
+      // 分列视图下：保留拖入位置，不重排到最下方
+      buildSplitCanvas(); drawConnections();
+    } else {
+      relayoutAfterChange();
+    }
+    highlightNode(refId);
+    showToast(`已放置人员，可继续拖拽对接方进行匹配`);
+  } else {
+    // 放置对接方 — 必须先有选中的人员
+    if (!activePersonId) {
+      showToast('请先将一名人员拖入画布');
+      return;
+    }
+    // 检查是否已匹配
+    const exists = STATE.matches.some(m =>
+      m.personId === activePersonId && m.partyId === refId
+    );
+    if (exists) {
+      showToast(`${findParty(refId)?.name||refId} 已与该人员建立匹配`);
+      return;
+    }
+    // 弹出角色选择（记录投放位置，匹配成功后保留在该位置而非跳到最下方）
+    pendingConnect = { personId: activePersonId, partyId: refId, dropX: relX, dropY: relY };
+    showRolePopup(relX, relY);
+  }
+}
+
+// —— 画布节点内部拖拽（移动位置）——
+function startNodeDrag(e, nodeData) {
+  if (e.target.classList.contains('del-x')) return;
+  if (e.button !== 0 && e.pointerType === 'mouse') return;
+  e.preventDefault();
+  e.stopPropagation();
+  const nodeEl = e.currentTarget;
+  nodeEl.setPointerCapture(e.pointerId);
+
+  // 用"起始位置 + 指针位移"计算，避免画布滚动导致方框不跟手
+  drag = {
+    kind: 'node', nodeData, nodeEl,
+    pointerId: e.pointerId, moved: false,
+    startX: e.clientX, startY: e.clientY,
+    startLeft: parseFloat(nodeEl.style.left) || 0,
+    startTop: parseFloat(nodeEl.style.top) || 0
+  };
+
+  document.addEventListener('pointermove', onNodeMove);
+  document.addEventListener('pointerup', onNodeEnd);
+  document.addEventListener('pointercancel', onNodeEnd);
+}
+
+function onNodeMove(e) {
+  if (!drag || drag.kind !== 'node') return;
+  drag.moved = true;
+  const nx = drag.startLeft + (e.clientX - drag.startX);
+  const ny = drag.startTop + (e.clientY - drag.startY);
+  drag.nodeEl.style.left = nx + 'px';
+  drag.nodeEl.style.top = ny + 'px';
+
+  // 实时更新连线
+  drawConnections();
+}
+
+function onNodeEnd(e) {
+  if (!drag || drag.kind !== 'node') return;
+  document.removeEventListener('pointermove', onNodeMove);
+  document.removeEventListener('pointerup', onNodeEnd);
+  document.removeEventListener('pointercancel', onNodeEnd);
+  try { drag.nodeEl.releasePointerCapture(drag.pointerId); } catch(_){}
+
+  // 如果是点击（未移动），则选中/连接
+  if (!drag.moved) {
+    if (drag.nodeData.type === 'person') {
+      activePersonId = drag.nodeData.personId || drag.nodeData.refId;
+      saveState();
+      highlightNode(drag.nodeData.refId);
+    } else if (drag.nodeData.type === 'party') {
+      if (activePersonId && activePersonId !== drag.nodeData.refId) {
+        const exists = STATE.matches.some(m =>
+          m.personId === activePersonId && m.partyId === drag.nodeData.refId
+        );
+        if (!exists) {
+          // 检查是否A和B都满了
+          const pm = STATE.matches.filter(m => m.partyId === drag.nodeData.refId);
+          if (pm.some(m=>m.role==='A') && pm.some(m=>m.role==='B')) {
+            const aP = findPerson(pm.find(m=>m.role==='A').personId);
+            const bP = findPerson(pm.find(m=>m.role==='B').personId);
+            showConflictPopup(`已有A角（${aP?aP.name:'?'}）和B角（${bP?bP.name:'?'}），无法新增对接人，请返回修改。`);
+          } else {
+            pendingConnect = { personId: activePersonId, partyId: drag.nodeData.refId };
+            showRolePopup(parseFloat(drag.nodeEl.style.left), parseFloat(drag.nodeEl.style.top));
+          }
+        } else {
+          showToast('已存在此匹配关系');
+        }
+      } else if (!activePersonId) {
+        showToast('请先点击/选择一名人员');
+      }
+    }
+  } else {
+    // 移动结束 — 保存位置
+    const pos = STATE.positions[drag.nodeData.refId];
+    if (pos) {
+      pos.x = parseFloat(drag.nodeEl.style.left) || pos.x;
+      pos.y = parseFloat(drag.nodeEl.style.top) || pos.y;
+      saveState();
+    }
+  }
+
+  drag = null;
+}
+
+
+// —— 构建画布节点DOM ——
+function buildCanvasFromState() {
+  const wrap = $('.canvas-wrap');
+  const svg = $('#canvas-lines');
+  const nodes = $('#canvas-nodes');
+
+  // 确保 .canvas-inner 包裹 svg + nodes（二者都作为 inner 的子元素）
+  let inner = $('.canvas-inner');
+  if (!inner) {
+    inner = document.createElement('div');
+    inner.className = 'canvas-inner';
+    wrap.appendChild(inner);
+  }
+  if (svg.parentNode !== inner) inner.appendChild(svg);
+  if (nodes.parentNode !== inner) inner.appendChild(nodes);
+  nodes.innerHTML = '';
+
+  // 从匹配中收集所有需要显示的refIds
+  const allPersonIds = new Set(STATE.matches.map(m=>m.personId));
+  const allPartyIds = new Set(STATE.matches.map(m=>m.partyId));
+
+  // 加上手动放置但未匹配的节点
+  STATE.placedPersons.forEach(id => allPersonIds.add(id));
+  STATE.placedParties.forEach(id => allPartyIds.add(id));
+
+  // 自动布局默认位置（仅首次无position记录时）
+  const CANVAS_W = Math.max(560, wrap.clientWidth || 760);
+  let pi = 0, oi = 0;
+  const P_STEP = 72, O_STEP = 58;
+
+  allPersonIds.forEach(id => {
+    const p = findPerson(id); if (!p) return;
+    if (!STATE.positions[id])
+      STATE.positions[id] = { x: 20, y: 16 + pi * P_STEP };
+    pi++;
+    const nd = makeCanvasNode('person', id, p.name);
+    nodes.appendChild(nd);
+  });
+
+  allPartyIds.forEach(id => {
+    const o = findParty(id); if (!o) return;
+    if (!STATE.positions[id])
+      STATE.positions[id] = { x: CANVAS_W - 190, y: 16 + oi * O_STEP };
+    oi++;
+    const nd = makeCanvasNode('party', id, o.name);
+    nodes.appendChild(nd);
+  });
+
+  resizeCanvas();
+  saveState();
+}
+
+// 根据实际节点位置动态撑高画布，确保连线与角色标签不被裁切
+function resizeCanvas() {
+  const inner = $('.canvas-inner');
+  const svg = $('#canvas-lines');
+  if (!inner) return;
+  let maxBottom = 420; // 至少 420，与 .canvas-wrap 一致
+  inner.querySelectorAll('.cnode').forEach(nd => {
+    const t = parseFloat(nd.style.top) || 0;
+    const h = nd.offsetHeight || 30;
+    if (t + h + 24 > maxBottom) maxBottom = t + h + 24;
+  });
+  inner.style.height = maxBottom + 'px';
+  svg.setAttribute('width', inner.clientWidth);
+  svg.setAttribute('height', maxBottom);
+}
+
+// 一键对齐：对接方居右、均匀垂直对齐；人员居左、置于其对接方区块垂直中线，连线尽量水平（人员间距无需一致）
+function autoAlign() {
+  STATE.splitMode = false; // 退出分列视图
+  const wrap = $('.canvas-wrap');
+  const CANVAS_W = Math.max(560, wrap.clientWidth || 760);
+  const PAD = 16;
+  const NODE_W = 190;
+
+  // 收集画布中可见的人员与对接方
+  const personIds = [...new Set(STATE.matches.map(m => m.personId))];
+  STATE.placedPersons.forEach(id => { if (!personIds.includes(id)) personIds.push(id); });
+  const partyIds = [...new Set(STATE.matches.map(m => m.partyId))];
+  STATE.placedParties.forEach(id => { if (!partyIds.includes(id)) partyIds.push(id); });
+
+  // 初始顺序：人员沿用 personOrder，对接方沿用默认顺序
+  let personList = personIds.slice().sort((a, b) =>
+    STATE.personOrder.indexOf(a) - STATE.personOrder.indexOf(b));
+  let partyList = partyIds.slice().sort((a, b) =>
+    STATE.parties.findIndex(p => p.id === a) - STATE.parties.findIndex(p => p.id === b));
+
+  const personIdx = {}, partyIdx = {};
+  const midP = partyList.length / 2, midO = personList.length / 2;
+
+  const personScore = pid => {
+    const ms = STATE.matches.filter(m => m.personId === pid);
+    if (!ms.length) return midP;
+    let s = 0; ms.forEach(m => s += (partyIdx[m.partyId] != null ? partyIdx[m.partyId] : midP));
+    return s / ms.length;
+  };
+  const partyScore = oid => {
+    const ms = STATE.matches.filter(m => m.partyId === oid);
+    if (!ms.length) return midO;
+    let s = 0; ms.forEach(m => s += (personIdx[m.personId] != null ? personIdx[m.personId] : midO));
+    return s / ms.length;
+  };
+
+  // 两轮重心法（barycenter），给出接近最优的初始顺序
+  for (let iter = 0; iter < 3; iter++) {
+    partyList.forEach((id, i) => partyIdx[id] = i);
+    partyList.sort((a, b) => partyScore(a) - partyScore(b));
+    personList.forEach((id, i) => personIdx[id] = i);
+    personList.sort((a, b) => personScore(a) - personScore(b));
+  }
+
+  // 局部交换下降法：对相邻两项尝试交换，若连线交叉数减少则保留，直到无法再减少
+  const countCrossings = (pL, oL) => {
+    const pI = {}, oI = {};
+    pL.forEach((id, i) => pI[id] = i);
+    oL.forEach((id, i) => oI[id] = i);
+    const edges = STATE.matches
+      .filter(m => pI[m.personId] != null && oI[m.partyId] != null)
+      .map(m => [pI[m.personId], oI[m.partyId]]);
+    let c = 0;
+    for (let i = 0; i < edges.length; i++)
+      for (let j = i + 1; j < edges.length; j++)
+        if ((edges[i][0] - edges[j][0]) * (edges[i][1] - edges[j][1]) < 0) c++;
+    return c;
+  };
+  for (let pass = 0; pass < 8; pass++) {
+    let improved = false;
+    for (let i = 0; i < personList.length - 1; i++) {
+      [personList[i], personList[i + 1]] = [personList[i + 1], personList[i]];
+      const before = countCrossings(personList, partyList);
+      [personList[i], personList[i + 1]] = [personList[i + 1], personList[i]];
+      const cur = countCrossings(personList, partyList);
+      if (before < cur) {
+        [personList[i], personList[i + 1]] = [personList[i + 1], personList[i]];
+        improved = true;
+      }
+    }
+    for (let i = 0; i < partyList.length - 1; i++) {
+      [partyList[i], partyList[i + 1]] = [partyList[i + 1], partyList[i]];
+      const before = countCrossings(personList, partyList);
+      [partyList[i], partyList[i + 1]] = [partyList[i + 1], partyList[i]];
+      const cur = countCrossings(personList, partyList);
+      if (before < cur) {
+        [partyList[i], partyList[i + 1]] = [partyList[i + 1], partyList[i]];
+        improved = true;
+      }
+    }
+    if (!improved) break;
+  }
+
+  // 将对齐后的顺序写回状态（同时影响人员视图/对接方视图的默认顺序）
+  STATE.personOrder = [...personList, ...STATE.personOrder.filter(id => !personList.includes(id))];
+  if (STATE.partyOrder)
+    STATE.partyOrder = [...partyList, ...STATE.partyOrder.filter(id => !partyList.includes(id))];
+
+  // 计算坐标：对接方居右、均匀垂直对齐（间距一致）；人员居左，置于其对接方区块垂直中线（重心），连线尽量水平
+  const PSTEP = 56, MIN_GAP = 42;
+  const partyY = {};
+  partyList.forEach((id, i) => partyY[id] = PAD + i * PSTEP);
+  partyList.forEach((id, i) => { STATE.positions[id] = { x: CANVAS_W - NODE_W, y: partyY[id] }; });
+
+  // 人员：y = 其全部对接方 y 的均值（= 对接方区块垂直中线），使连线尽量水平
+  // 人员间距无需一致；仅当与上一人重叠时下移 MIN_GAP，保证方框不重叠
+  const pBary = {};
+  personList.forEach(id => {
+    const ms = STATE.matches.filter(m => m.personId === id && partyY[m.partyId] != null);
+    if (ms.length) {
+      const ys = ms.map(m => partyY[m.partyId]);
+      pBary[id] = ys.reduce((a, b) => a + b, 0) / ys.length;
+    } else {
+      pBary[id] = ((partyList.length - 1) * PSTEP) / 2 + PAD; // 未匹配人员置于中部
+    }
+  });
+  const sortedP = personList.slice().sort((a, b) => pBary[a] - pBary[b]);
+  let prev = -1e9;
+  sortedP.forEach(id => {
+    let y = pBary[id];
+    if (y < prev + MIN_GAP) y = prev + MIN_GAP; // 仅防重叠而下移，不强行等间距
+    STATE.positions[id] = { x: PAD, y };
+    prev = y;
+  });
+
+  buildCanvasFromState();
+  drawConnections();
+}
+
+
+// ══════════════════════════════════════════
+//   分列视图：A角（左）· 对接方（中）· B角（右）
+//   二分图布局，以连线交叉最少 + 同名人员相邻 为目标
+// ══════════════════════════════════════════
+
+// 根据当前模式重建画布（分列模式下重排，普通模式下一键对齐）
+function relayoutAfterChange() {
+  if (STATE.splitMode) {
+    splitColumns();
+  } else {
+    buildCanvasFromState();
+    drawConnections();
+  }
+}
+
+// 分列布局主函数
+function splitColumns() {
+  const wrap = $('.canvas-wrap');
+  const inner = $('.canvas-inner') || wrap;
+  const W = inner.clientWidth || wrap.clientWidth || 760;
+  const PAD = 16, PSTEP = 56, GAP = 38, MIN_GAP = 42;
+
+  // 收集画布可见的对接方与人员
+  const partyIds = [...new Set(STATE.matches.map(m => m.partyId))];
+  STATE.placedParties.forEach(id => { if (!partyIds.includes(id)) partyIds.push(id); });
+  const personIds = [...new Set(STATE.matches.map(m => m.personId))];
+  STATE.placedPersons.forEach(id => { if (!personIds.includes(id)) personIds.push(id); });
+  if (!partyIds.length) {
+    // 尚无对接方：仅渲染已放置（待匹配）的人员，便于继续添加对接方并建立匹配
+    personIds.forEach((pid, i) => { if (!STATE.positions[pid]) STATE.positions[pid] = { x: 16, y: PAD + i * MIN_GAP }; });
+    STATE.splitMode = true;
+    buildSplitCanvas();
+    drawConnections();
+    saveState();
+    showToast(personIds.length ? '已放置人员，请拖入对接方并选择 A/B 角完成匹配' : '请从左右面板拖入人员/对接方，或先建立匹配');
+    return;
+  }
+
+  // 左列 = 担任过 A角 的人员；右列 = 担任过 B角 的人员（未匹配人员单独摆放在下方）
+  const leftPersons = [...new Set(STATE.matches.filter(m => m.role === 'A' && partyIds.includes(m.partyId)).map(m => m.personId))];
+  const rightPersons = [...new Set(STATE.matches.filter(m => m.role === 'B' && partyIds.includes(m.partyId)).map(m => m.personId))];
+
+  const oIdx = id => STATE.parties.findIndex(o => o.id === id);
+  const pIdx = id => STATE.personnel.findIndex(p => p.id === id);
+
+  // pList 初始顺序：按画布 Y 坐标（尊重人工拖动），无位置则按原始索引
+  const yFromPos = id => (STATE.positions[id] && STATE.positions[id].y != null) ? STATE.positions[id].y : 0;
+  const hasPos = id => STATE.positions[id] && STATE.positions[id].y != null;
+  let pList = partyIds.slice().sort((a, b) => {
+    if (hasPos(a) && hasPos(b)) return yFromPos(a) - yFromPos(b);
+    if (hasPos(a)) return -1; if (hasPos(b)) return 1;
+    return oIdx(a) - oIdx(b);
+  });
+  // 保存初始顺序用于结果校验
+  const initPList = [...pList];
+  // 初始化 aList / bList
+  const tmpPI = {};
+  pList.forEach((id, i) => tmpPI[id] = i);
+  const avgForRoleInit = (personId, role) => {
+    const ms = STATE.matches.filter(m => m.personId === personId && m.role === role && partyIds.includes(m.partyId));
+    if (!ms.length) return pList.length / 2;
+    return ms.reduce((s, m) => s + (tmpPI[m.partyId] ?? 0), 0) / ms.length;
+  };
+  let aList = leftPersons.slice().sort((a, b) => avgForRoleInit(a, 'A') - avgForRoleInit(b, 'A'));
+  let bList = rightPersons.slice().sort((a, b) => avgForRoleInit(a, 'B') - avgForRoleInit(b, 'B'));
+
+  const pI = {}, aI = {}, bI = {};
+  const assign = () => {
+    pList.forEach((id, i) => pI[id] = i);
+    aList.forEach((id, i) => aI[id] = i);
+    bList.forEach((id, i) => bI[id] = i);
+  };
+  assign();
+
+  // 人员位置 = 其连接对接方的加权均值（相对于 pI）
+  const avgOfPerson = (personId) => {
+    const ms = STATE.matches.filter(m => m.personId === personId && partyIds.includes(m.partyId));
+    if (!ms.length) return pList.length / 2;
+    let s = 0, c = 0;
+    ms.forEach(m => { if (pI[m.partyId] != null) { s += pI[m.partyId]; c++; } });
+    return c ? s / c : pList.length / 2;
+  };
+  // 对接方位置 = 其 A/B 人员序号均值
+  const avgOfParty = (pid) => {
+    const ms = STATE.matches.filter(m => m.partyId === pid);
+    let s = 0, c = 0;
+    ms.forEach(m => {
+      const t = m.role === 'A' ? aI[m.personId] : (m.role === 'B' ? bI[m.personId] : null);
+      if (t != null) { s += t; c++; }
+    });
+    return c ? s / c : (aList.length + bList.length) / 2;
+  };
+
+  // ═══ 三层重心迭代：A列、B列、对接方列全部参与 ═══
+  for (let it = 0; it < 20; it++) {
+    aList.sort((x, y) => avgOfPerson(x) - avgOfPerson(y)); assign();
+    bList.sort((x, y) => avgOfPerson(x) - avgOfPerson(y)); assign();
+    pList.sort((x, y) => avgOfParty(x) - avgOfParty(y));   assign();
+  }
+
+  // 评估函数
+  const cost = () => {
+    const aEdges = STATE.matches.filter(m => m.role === 'A' && pI[m.partyId] != null && aI[m.personId] != null)
+      .map(m => [pI[m.partyId], aI[m.personId]]);
+    const bEdges = STATE.matches.filter(m => m.role === 'B' && pI[m.partyId] != null && bI[m.personId] != null)
+      .map(m => [pI[m.partyId], bI[m.personId]]);
+    const cc = es => { let c = 0; for (let i = 0; i < es.length; i++) for (let j = i + 1; j < es.length; j++) { if ((es[i][0] - es[j][0]) * (es[i][1] - es[j][1]) < 0) c++; } return c; };
+    const cross = cc(aEdges) + cc(bEdges);
+    let span = 0;
+    STATE.personnel.forEach(p => {
+      const ms = STATE.matches.filter(m => m.personId === p.id && partyIds.includes(m.partyId));
+      if (ms.length > 1) {
+        const xs = ms.map(m => pI[m.partyId]).filter(v => v != null);
+        if (xs.length > 1) span += (Math.max(...xs) - Math.min(...xs));
+      }
+    });
+    let sameDist = 0;
+    aList.forEach(pid => { if (bI[pid] != null) sameDist += Math.abs(aI[pid] - bI[pid]); });
+    return { cross, span, sameDist };
+  };
+  const better = (a, b) => {
+    if (a.cross !== b.cross) return a.cross - b.cross;
+    if (a.sameDist !== b.sameDist) return a.sameDist - b.sameDist;
+    return a.span - b.span;
+  };
+
+  // ═══ 相邻交换下降：A列、B列、对接方列全部参与 ═══
+  for (let pass = 0; pass < 30; pass++) {
+    let improved = false;
+    const tryAdjSwap = (list) => {
+      for (let i = 0; i < list.length - 1; i++) {
+        [list[i], list[i + 1]] = [list[i + 1], list[i]]; assign();
+        const t = cost();
+        [list[i], list[i + 1]] = [list[i + 1], list[i]]; assign();
+        const o = cost();
+        if (better(t, o) < 0) { [list[i], list[i + 1]] = [list[i + 1], list[i]]; assign(); improved = true; }
+      }
+    };
+    tryAdjSwap(aList); tryAdjSwap(bList); tryAdjSwap(pList);
+    if (!improved) break;
+  }
+
+  // ═══ 任意交换下降：A列、B列、对接方列全部参与 ═══
+  for (let pass = 0; pass < 12; pass++) {
+    let improved = false;
+    const tryAnySwap = (list) => {
+      for (let i = 0; i < list.length; i++) {
+        for (let j = i + 1; j < list.length; j++) {
+          [list[i], list[j]] = [list[j], list[i]]; assign();
+          const t = cost();
+          [list[i], list[j]] = [list[j], list[i]]; assign();
+          const o = cost();
+          if (better(t, o) < 0) { [list[i], list[j]] = [list[j], list[i]]; assign(); improved = true; }
+        }
+      }
+    };
+    tryAnySwap(aList); tryAnySwap(bList); tryAnySwap(pList);
+    if (!improved) break;
+  }
+
+  // ═══ 结果校验：若人工初始顺序交叉更少，回退 ═══
+  const finalCross = cost().cross;
+  // 回退到初始 pList 并重新 assign
+  const savedAB = { aList: [...aList], bList: [...bList] };
+  pList = [...initPList]; assign();
+  const initCross = cost().cross;
+  if (initCross < finalCross) {
+    // 初始人工顺序更好 → 保留它，然后仅精修 A/B 列
+    aList = [...savedAB.aList]; bList = [...savedAB.bList];
+    pList = [...initPList]; assign();
+    // 对 A/B 列在固定 pList 下再做一次局部下降
+    for (let pass = 0; pass < 20; pass++) {
+      let improved = false;
+      const tryAdj = (list) => {
+        for (let i = 0; i < list.length - 1; i++) {
+          [list[i], list[i+1]] = [list[i+1], list[i]]; assign();
+          const t = cost();
+          [list[i], list[i+1]] = [list[i+1], list[i]]; assign();
+          const o = cost();
+          if (better(t, o) < 0) { [list[i], list[i+1]] = [list[i+1], list[i]]; assign(); improved = true; }
+        }
+      };
+      tryAdj(aList); tryAdj(bList);
+      if (!improved) break;
+    }
+  }
+
+  // 同人分列对齐：交叉不增加的前提下，让同一人员的A/B节点尽量靠近
+  const sameIds = aList.filter(pid => bList.includes(pid));
+  if (sameIds.length > 0) {
+    const crossOnly = () => {
+      const aE = STATE.matches.filter(m => m.role === 'A' && pI[m.partyId] != null && aI[m.personId] != null)
+        .map(m => [pI[m.partyId], aI[m.personId]]);
+      const bE = STATE.matches.filter(m => m.role === 'B' && pI[m.partyId] != null && bI[m.personId] != null)
+        .map(m => [pI[m.partyId], bI[m.personId]]);
+      const cc = es => { let c = 0; for (let i = 0; i < es.length; i++) for (let j = i + 1; j < es.length; j++) { if ((es[i][0] - es[j][0]) * (es[i][1] - es[j][1]) < 0) c++; } return c; };
+      return cc(aE) + cc(bE);
+    };
+    const sameDistVal = () => { let d = 0; sameIds.forEach(pid => { if (bI[pid] != null) d += Math.abs(aI[pid] - bI[pid]); }); return d; };
+    // 在A列和B列分别尝试任意位置交换：交叉不增加 + 同人距离减小 → 接受
+    for (let side = 0; side < 2; side++) {
+      const list = side === 0 ? aList : bList;
+      for (let pass = 0; pass < 6; pass++) {
+        let improved = false;
+        const baseCross = crossOnly();
+        const baseDist = sameDistVal();
+        for (let i = 0; i < list.length; i++) {
+          for (let j = i + 1; j < list.length; j++) {
+            [list[i], list[j]] = [list[j], list[i]]; assign();
+            const newCross = crossOnly();
+            const newDist = sameDistVal();
+            if (newCross < baseCross || (newCross === baseCross && newDist < baseDist)) {
+              improved = true;
+            } else {
+              [list[i], list[j]] = [list[j], list[i]]; assign();
+            }
+          }
+        }
+        if (!improved) break;
+      }
+    }
+  }
+
+  // 对接方在中间均匀垂直对齐
+  const partyY = {};
+  pList.forEach((id, i) => partyY[id] = PAD + i * PSTEP);
+
+  // 人员（左A / 右B）目标 Y = 所连对接方的中位数，先行满足连线水平
+  //  奇数条连线 → 中线完全水平；偶数条连线 → 中间两条轴对称
+  //  定位后按最小间距防重叠，保证不交叉 + 连线尽可能水平
+  const placeSide = (list, role) => {
+    const map = {};
+    list.forEach(id => {
+      const ms = STATE.matches.filter(m => m.personId === id && m.role === role && partyIds.includes(m.partyId));
+      if (ms.length) {
+        const ys = ms.map(m => partyY[m.partyId]).sort((a, b) => a - b);
+        const n = ys.length;
+        map[id] = (n % 2 === 1) ? ys[(n - 1) / 2] : (ys[n / 2 - 1] + ys[n / 2]) / 2;
+      } else map[id] = null;
+    });
+    // 不排序！保留优化后的 list 顺序，仅做最小间距铺开
+    const res = {}; let prev = -1e9;
+    list.forEach(id => {
+      let y = map[id] == null ? (PAD + pList.length * PSTEP / 2) : map[id];
+      y = Math.max(y, prev + MIN_GAP);
+      res[id] = y; prev = y;
+    });
+    return res;
+  };
+  const aY = placeSide(aList, 'A');
+  const bY = placeSide(bList, 'B');
+
+  // 写入位置（x 为占位，buildSplitCanvas 会按列居中重排）
+  pList.forEach(id => STATE.positions[id] = { x: W / 2 - 95, y: partyY[id] });
+  aList.forEach(id => STATE.positions[id + '::A'] = { x: 16, y: aY[id] });
+  bList.forEach(id => STATE.positions[id + '::B'] = { x: W - 200, y: bY[id] });
+
+  // 仅放置、尚未连线的人员：置于左侧下方，互不重叠，等待匹配
+  const matchedP = new Set([...aList, ...bList]);
+  const uList = personIds.filter(pid => !matchedP.has(pid));
+  const lastPartyY = pList.length ? partyY[pList[pList.length - 1]] : PAD;
+  uList.forEach((pid, i) => { STATE.positions[pid] = { x: 16, y: lastPartyY + MIN_GAP + i * MIN_GAP }; });
+
+  STATE.splitMode = true;
+  STATE.partyOrder = [...pList, ...STATE.partyOrder.filter(id => !pList.includes(id))];
+
+  buildSplitCanvas();
+  drawConnections();
+  saveState();
+  showToast('已按 A角（左）· 对接方（中）· B角（右）分列');
+}
+
+// 构造分列画布节点：对接方在中间、A角在左、B角在右（同名人员分列两侧）
+function buildSplitCanvas() {
+  const wrap = $('.canvas-wrap');
+  const svg = $('#canvas-lines');
+  const nodes = $('#canvas-nodes');
+  let inner = $('.canvas-inner');
+  if (!inner) { inner = document.createElement('div'); inner.className = 'canvas-inner'; wrap.appendChild(inner); }
+  if (svg.parentNode !== inner) inner.appendChild(svg);
+  if (nodes.parentNode !== inner) inner.appendChild(nodes);
+  nodes.innerHTML = '';
+
+  const partyIds = [...new Set(STATE.matches.map(m => m.partyId))];
+  STATE.placedParties.forEach(id => { if (!partyIds.includes(id)) partyIds.push(id); });
+  const personIds = [...new Set(STATE.matches.map(m => m.personId))];
+  STATE.placedPersons.forEach(id => { if (!personIds.includes(id)) personIds.push(id); });
+
+  const hasRole = (pid, role) => STATE.matches.some(m => m.personId === pid && m.role === role);
+
+  partyIds.forEach(id => {
+    const o = findParty(id); if (!o) return;
+    if (!STATE.positions[id]) STATE.positions[id] = { x: 200, y: 20 };
+    nodes.appendChild(makeSplitNode('party', id, o.name, id));
+  });
+  personIds.forEach(pid => {
+    const p = findPerson(pid); if (!p) return;
+    if (hasRole(pid, 'A')) {
+      if (!STATE.positions[pid + '::A']) STATE.positions[pid + '::A'] = { x: 16, y: 20 };
+      nodes.appendChild(makeSplitNode('person', pid + '::A', p.name, pid));
+    }
+    if (hasRole(pid, 'B')) {
+      if (!STATE.positions[pid + '::B']) STATE.positions[pid + '::B'] = { x: 400, y: 20 };
+      nodes.appendChild(makeSplitNode('person', pid + '::B', p.name, pid));
+    }
+    if (!hasRole(pid, 'A') && !hasRole(pid, 'B')) {
+      // 已放置但尚未连线匹配的人员，显示在左侧，可点击后拖入对接方建立 A/B
+      if (!STATE.positions[pid]) STATE.positions[pid] = { x: 16, y: 20 };
+      nodes.appendChild(makeSplitNode('person', pid, p.name, pid));
+    }
+  });
+
+  // 三列对齐：对接方居中，A角贴左、B角贴右（上下间距由 splitColumns 计算，互不重叠）
+  const W = inner.clientWidth || wrap.clientWidth || 760;
+  const center = W / 2;
+  nodes.querySelectorAll('.cnode').forEach(n => {
+    const ref = n.dataset.refId, type = n.dataset.type;
+    if (type === 'party') {
+      n.style.left = (center - n.offsetWidth / 2) + 'px';
+    } else if (ref.endsWith('::A')) {
+      n.style.left = '8px';
+    } else if (ref.endsWith('::B')) {
+      n.style.left = (W - 8 - n.offsetWidth) + 'px';
+    } else {
+      // 未匹配（仅放置）人员：保留拖入的 X 位置，不强制吸附到左列
+      n.style.left = (STATE.positions[ref] ? STATE.positions[ref].x : 16) + 'px';
+    }
+    const pos = STATE.positions[ref];
+    if (pos) pos.x = parseFloat(n.style.left);
+  });
+
+  resizeCanvas();
+}
+
+// 分列节点（带删除按钮，支持删除与重新匹配）
+function makeSplitNode(type, refId, label, personId) {
+  const pos = STATE.positions[refId] || { x: 20, y: 20 };
+  const div = document.createElement('div');
+  div.className = `cnode ${type}-node w3`;
+  div.dataset.type = type;
+  div.dataset.refId = refId;
+  if (personId) div.dataset.personId = personId;
+  div.style.left = pos.x + 'px';
+  div.style.top = pos.y + 'px';
+  div.title = label;
+  div.textContent = label;
+
+  const x = document.createElement('span'); x.className = 'del-x'; x.textContent = '×';
+  x.addEventListener('click', e => {
+    e.stopPropagation();
+    const realId = type === 'person' ? personId : refId;
+    deleteCanvasNode(type, realId);
+  });
+  x.addEventListener('pointerdown', e => { e.stopPropagation(); });
+  div.appendChild(x);
+
+  div.addEventListener('pointerdown', e => {
+    if (e.target.classList.contains('del-x')) return;
+    startNodeDrag(e, { type, refId, personId });
+  });
+  return div;
+}
+
+
+function makeCanvasNode(type, refId, label) {
+  const pos = STATE.positions[refId] || {x:20, y:20};
+  const div = document.createElement('div');
+  div.className = `cnode ${type}-node w3`;
+  div.dataset.type = type;
+  div.dataset.refId = refId;
+  div.style.left = pos.x + 'px';
+  div.style.top = pos.y + 'px';
+  div.title = label;
+  div.textContent = label;
+
+  const x = document.createElement('span'); x.className = 'del-x'; x.textContent = '×';
+  x.addEventListener('click', e => { e.stopPropagation(); deleteCanvasNode(type, refId); });
+  div.appendChild(x);
+
+  div.addEventListener('pointerdown', e => startNodeDrag(e, {type, refId}));
+  return div;
+}
+
+function deleteCanvasNode(type, refId) {
+  if (type === 'person') {
+    STATE.placedPersons.delete(refId);
+    STATE.matches = STATE.matches.filter(m => m.personId !== refId);
+    delete STATE.positions[refId + '::A'];
+    delete STATE.positions[refId + '::B'];
+  } else {
+    STATE.placedParties.delete(refId);
+    STATE.matches = STATE.matches.filter(m => m.partyId !== refId);
+  }
+  delete STATE.positions[refId];
+  if (activePersonId === refId) activePersonId = null;
+  saveState();
+  relayoutAfterChange();
+}
+
+function highlightNode(refId) {
+  $$('.cnode').forEach(n => n.classList.remove('selected'));
+  const el = $(`.cnode[data-ref-id="${refId}"]`);
+  if (el) el.classList.add('selected');
+}
+
+
+// —— 连接线绘制 ——
+function drawConnections() {
+  const svg = $('#canvas-lines');
+  svg.innerHTML = '';
+
+  const container = $('.canvas-inner') || $('#canvas-nodes').parentElement;
+
+  STATE.matches.forEach(m => {
+    const pRef = STATE.splitMode
+      ? (m.role === 'A' ? m.personId + '::A' : m.personId + '::B')
+      : m.personId;
+    const pEl = $(`.cnode[data-ref-id="${pRef}"]`);
+    const oEl = $(`.cnode[data-ref-id="${m.partyId}"]`);
+    if (!pEl || !oEl) return;
+
+    const pRect = pEl.getBoundingClientRect();
+    const oRect = oEl.getBoundingClientRect();
+    const cRect = container.getBoundingClientRect();
+
+    const x1 = pRect.left - cRect.left + pRect.width/2;
+    const y1 = pRect.top - cRect.top + pRect.height/2;
+    const x2 = oRect.left - cRect.left + oRect.width/2;
+    const y2 = oRect.top - cRect.top + oRect.height/2;
+
+    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+    line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+    svg.appendChild(line);
+
+    // 角色标签
+    const mx = (x1+x2)/2, my = (y1+y2)/2;
+    const txt = document.createElementNS('http://www.w3.org/2000/svg','text');
+    txt.setAttribute('x', mx); txt.setAttribute('y', my - 4);
+    txt.setAttribute('text-anchor', 'middle');
+    txt.textContent = m.role === 'A' ? 'A角' : m.role === 'B' ? 'B角' : '待定';
+    svg.appendChild(txt);
+
+    // 小圆点端点
+    [[x1,y1],[x2,y2]].forEach(([cx,cy]) => {
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', 3.5);
+      c.setAttribute('fill', '#0052D9');
+      svg.appendChild(c);
+    });
+  });
+
+  // 拖拽节点后内容可能超出当前高度，重新撑高
+  resizeCanvas();
+}
+
+
+// —— 角色选择弹窗 ——
+function showRolePopup(x, y) {
+  const pop = $('#role-popup');
+  pop.classList.remove('hidden');
+  pop.style.left = (window.innerWidth/2) + 'px'; // 居中
+  pop.style.top = '50%';
+}
+
+$$('.popup-btns button[data-role]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const role = btn.dataset.role;
+    if (!pendingConnect) return;
+
+    // 先检查该对接方是否A和B都已被占满
+    const partyMatches = STATE.matches.filter(m => m.partyId === pendingConnect.partyId);
+    const hasA = partyMatches.some(m => m.role === 'A');
+    const hasB = partyMatches.some(m => m.role === 'B');
+
+    if (hasA && hasB) {
+      // A和B都满了，弹出冲突弹窗
+      const aMatch = partyMatches.find(m => m.role === 'A');
+      const bMatch = partyMatches.find(m => m.role === 'B');
+      const aPerson = findPerson(aMatch.personId);
+      const bPerson = findPerson(bMatch.personId);
+      const aInfo = aPerson ? `${aPerson.name}` : aMatch.personId;
+      const bInfo = bPerson ? `${bPerson.name}` : bMatch.personId;
+      showConflictPopup(`已有A角（${aInfo}）和B角（${bInfo}），无法新增对接人，请返回修改。`);
+      hideRolePopup();
+      pendingConnect = null;
+      return;
+    }
+
+    // 校验所选角色的唯一性
+    if (role === 'A' && hasA) {
+      const existing = partyMatches.find(m => m.role === 'A');
+      const p = findPerson(existing.personId);
+      showToast(`该对接方已有A角：${p?p.name:existing.personId}`);
+      return;
+    }
+    if (role === 'B' && hasB) {
+      const existing = partyMatches.find(m => m.role === 'B');
+      const p = findPerson(existing.personId);
+      showToast(`该对接方已有B角：${p?p.name:existing.personId}`);
+      return;
+    }
+
+    // 创建匹配
+    STATE.matches.push({
+      personId: pendingConnect.personId,
+      partyId: pendingConnect.partyId,
+      role
+    });
+    STATE.placedParties.add(pendingConnect.partyId);
+
+    // 若由面板拖入（非点击已有节点），保留其投放位置，避免跳到画布最下方
+    if (pendingConnect.dropX != null) {
+      STATE.positions[pendingConnect.partyId] = {
+        x: Math.max(10, pendingConnect.dropX - 90),
+        y: Math.max(5, pendingConnect.dropY - 14)
+      };
+    }
+
+    saveState();
+    hideRolePopup();
+    relayoutAfterChange();
+    showToast('匹配成功！');
+    pendingConnect = null;
+  });
+});
+
+$('.popup-btns .btn-cancel').addEventListener('click', () => {
+  hideRolePopup(); pendingConnect = null;
+});
+
+function hideRolePopup() { $('#role-popup').classList.add('hidden'); }
+
+// 规则冲突弹窗
+function showConflictPopup(msg) {
+  const pop = $('#conflict-popup');
+  $('#conflict-msg').textContent = msg;
+  pop.classList.remove('hidden');
+}
+function hideConflictPopup() { $('#conflict-popup').classList.add('hidden'); }
+
+
+// ══════════════════════════════════════════
+//            界面2：人员视图
+// ══════════════════════════════════════════
+
+function renderScreen2(focusId) {
+  const list = $('#person-list');
+  list.innerHTML = '';
+
+  // 左侧图例
+  const legend = document.createElement('div');
+  legend.className = 'view-legend';
+  const la = document.createElement('div'); la.className = 'legend-item role-a w7'; la.textContent = 'A角';
+  const lb = document.createElement('div'); lb.className = 'legend-item role-b w3'; lb.textContent = 'B角';
+  legend.append(la, lb);
+
+  // 右侧人员内容
+  const content = document.createElement('div');
+  content.className = 'person-content';
+
+  const expanded = {}; // 记录展开状态
+
+  STATE.personOrder.forEach(pid => {
+    const p = findPerson(pid); if (!p) return;
+    const matches = getMatchesFor(pid);
+    const row = document.createElement('div');
+    row.className = 'person-row';
+    row.dataset.personId = pid;
+    if (focusId === pid) expanded[pid] = true;
+
+    // 拖动手柄
+    const handle = document.createElement('span');
+    handle.className = 'drag-handle'; handle.textContent = '⠿';
+    handle.addEventListener('pointerdown', e => startRowReorder(e, row, pid));
+
+    // 人名
+    const nameEl = document.createElement('span');
+    nameEl.className = 'person-name w7';
+    nameEl.textContent = `${p.name}`;
+    nameEl.addEventListener('click', () => toggleExpand(row, matches, p));
+
+    // 对接方横排容器
+    const partiesEl = document.createElement('div');
+    partiesEl.className = 'person-parties collapsed';
+
+    if (matches.length === 0) {
+      // 无对接方，显示灰色提示
+      partiesEl.classList.remove('collapsed');
+      partiesEl.style.maxHeight = 'none';
+      const hint = document.createElement('span');
+      hint.className = 'no-match-hint';
+      hint.textContent = '暂无对接方';
+      partiesEl.appendChild(hint);
+    } else {
+      matches.forEach(m => {
+      const o = findParty(m.partyId); if (!o) return;
+      const chip = document.createElement('span');
+      chip.className = `party-chip role-${m.role.toLowerCase()} w3`;
+      chip.textContent = o.name;
+
+      // 悬浮tooltip：其他对接人
+      chip.addEventListener('mouseenter', e => showTooltip(e, getOtherContact(m)));
+      chip.addEventListener('mouseleave', () => hideTooltip());
+
+      // 点击跳转界面3
+      chip.addEventListener('click', () => {
+        location.hash = 'screen4:' + m.partyId;
+      });
+
+      partiesEl.appendChild(chip);
+    });
+    } // end else (has matches)
+
+    row.append(handle, nameEl, partiesEl);
+    content.appendChild(row);
+  });
+
+  list.append(legend, content);
+}
+
+function toggleExpand(row, matches, p) {
+  const el = row.querySelector('.person-parties');
+  if (el.classList.contains('collapsed')) {
+    el.classList.remove('collapsed');
+    el.style.maxHeight = (matches.length * 38 + 8) + 'px';
+  } else {
+    el.classList.add('collapsed');
+    el.style.maxHeight = '';
+  }
+}
+
+
+// —— 行拖拽排序 ——
+let reorderDrag = null;
+function startRowReorder(e, row, pid) {
+  if (e.button !== 0 && e.pointerType === 'mouse') return;
+  e.preventDefault();
+  row.setPointerCapture(e.pointerId);
+  row.classList.add('dragging');
+
+  const placeholder = document.createElement('div');
+  placeholder.className = 'person-row';
+  placeholder.style.height = row.offsetHeight + 'px';
+  placeholder.style.background = '#f0f4ff';
+  placeholder.style.borderRadius = '6px';
+  placeholder.dataset.placeholder = '1';
+
+  const rect = row.getBoundingClientRect();
+  reorderDrag = {
+    row, placeholder, pid, pointerId: e.pointerId,
+    startY: e.clientY, originTop: rect.top,
+    moved: false
+  };
+  row.parentNode.insertBefore(placeholder, row.nextSibling);
+  row.style.position = 'fixed';
+  row.style.width = placeholder.offsetWidth + 'px';
+  row.style.zIndex = '1000';
+  row.style.boxShadow = '0 6px 24px rgba(0,82,217,.25)';
+  updateFixedPosition(e.clientY);
+
+  document.addEventListener('pointermove', onReorderMove);
+  document.addEventListener('pointerup', onReorderEnd);
+  document.addEventListener('pointercancel', onReorderEnd);
+}
+
+function updateFixedPosition(clientY) {
+  if (!reorderDrag) return;
+  reorderDrag.row.style.top = (clientY - 24) + 'px';
+}
+
+function onReorderMove(e) {
+  if (!reorderDrag) return;
+  reorderDrag.moved = true;
+  updateFixedPosition(e.clientY);
+
+  // 找到目标行
+  const rows = [...$$('.person-content .person-row:not([data-placeholder="1"])')].filter(r => !reorderDrag.row.isSameNode(r) && r.style.position!=='fixed');
+  for (const r of rows) {
+    const rr = r.getBoundingClientRect();
+    if (e.clientY < rr.top + rr.height / 2) {
+      r.parentNode.insertBefore(reorderDrag.placeholder, r);
+      break;
+    } else {
+      r.parentNode.insertBefore(reorderDrag.placeholder, r.nextSibling);
+    }
+  }
+}
+
+function onReorderEnd(e) {
+  if (!reorderDrag) return;
+  document.removeEventListener('pointermove', onReorderMove);
+  document.removeEventListener('pointerup', onReorderEnd);
+  document.removeEventListener('pointercancel', onReorderEnd);
+
+  try { reorderDrag.row.releasePointerCapture(reorderDrag.pointerId); } catch(_){}
+  reorderDrag.row.classList.remove('dragging');
+  reorderDrag.row.style.position = '';
+  reorderDrag.row.style.width = '';
+  reorderDrag.row.style.zIndex = '';
+  reorderDrag.row.style.top = '';
+  reorderDrag.row.style.boxShadow = '';
+
+  // 更新顺序
+  if (reorderDrag.placeholder.parentNode) {
+    reorderDrag.placeholder.parentNode.insertBefore(reorderDrag.row, reorderDrag.placeholder);
+  }
+  reorderDrag.placeholder.remove();
+
+  STATE.personOrder = $$('.person-row').map(r => r.dataset.personId).filter(Boolean);
+  saveState();
+
+  reorderDrag = null;
+}
+
+
+// ══════════════════════════════════════════
+//            界面3：对接方视图
+// ══════════════════════════════════════════
+
+function renderScreen3(focusId) {
+  const list = $('#party-list');
+  list.innerHTML = '';
+
+  // 左侧图例
+  const legend = document.createElement('div');
+  legend.className = 'view-legend';
+  const la = document.createElement('div'); la.className = 'legend-item role-a w7'; la.textContent = 'A角';
+  const lb = document.createElement('div'); lb.className = 'legend-item role-b w3'; lb.textContent = 'B角';
+  legend.append(la, lb);
+
+  // 右侧内容
+  const content = document.createElement('div');
+  content.className = 'party-content';
+
+  STATE.partyOrder.forEach(oid => {
+    const o = findParty(oid); if (!o) return;
+    const matches = getMatchesForParty(o.id);
+    if (matches.length === 0) return; // 无对接人的机构不显示
+
+    const row = document.createElement('div');
+    row.className = 'party-row';
+    row.dataset.partyId = oid;
+
+    // 拖动手柄
+    const handle = document.createElement('span');
+    handle.className = 'drag-handle'; handle.textContent = '⠿';
+    handle.addEventListener('pointerdown', e => startPartyReorder(e, row, oid));
+
+    const hdr = document.createElement('span');
+    hdr.className = 'party-header w7';
+    hdr.textContent = o.name;
+    hdr.addEventListener('click', () => {
+      const el = row.querySelector('.party-persons');
+      if (el.classList.contains('collapsed')) {
+        el.classList.remove('collapsed');
+        el.style.maxHeight = (matches.length * 38 + 8) + 'px';
+      } else {
+        el.classList.add('collapsed');
+        el.style.maxHeight = '';
+      }
+    });
+
+    const personsEl = document.createElement('div');
+    personsEl.className = 'party-persons collapsed';
+    if (focusId === oid) {
+      personsEl.classList.remove('collapsed');
+      personsEl.style.maxHeight = (matches.length * 38 + 8) + 'px';
+    }
+
+    matches.forEach(m => {
+      const p = findPerson(m.personId); if (!p) return;
+      const chip = document.createElement('span');
+      chip.className = `person-chip role-${m.role.toLowerCase()} w3`;
+      chip.textContent = `${p.name}`;
+
+      // tooltip: 该人的全部A角/B角对接方
+      chip.addEventListener('mouseenter', ev => showTooltip2(ev, getPersonRoleSummary(m.personId)));
+      chip.addEventListener('mouseleave', () => hideTooltip2());
+
+      // 点击跳转界面2
+      chip.addEventListener('click', () => {
+        location.hash = 'screen2:' + m.personId;
+      });
+
+      personsEl.appendChild(chip);
+    });
+
+    row.append(handle, hdr, personsEl);
+    content.appendChild(row);
+  });
+
+  list.append(legend, content);
+}
+
+
+// ── 对接方视图行拖拽排序 ──
+let partyReorderDrag = null;
+function startPartyReorder(e, row, oid) {
+  if (e.button !== 0 && e.pointerType === 'mouse') return;
+  e.preventDefault();
+  row.setPointerCapture(e.pointerId);
+  row.classList.add('dragging');
+
+  const placeholder = document.createElement('div');
+  placeholder.className = 'party-row';
+  placeholder.style.height = row.offsetHeight + 'px';
+  placeholder.style.background = '#f0f4ff';
+  placeholder.style.borderRadius = '6px';
+  placeholder.dataset.placeholder = '1';
+
+  partyReorderDrag = {
+    row, placeholder, oid, pointerId: e.pointerId, moved: false
+  };
+  row.parentNode.insertBefore(placeholder, row.nextSibling);
+  row.style.position = 'fixed';
+  row.style.width = placeholder.offsetWidth + 'px';
+  row.style.zIndex = '1000';
+  row.style.boxShadow = '0 6px 24px rgba(0,82,217,.25)';
+  updatePartyFixed(e.clientY);
+
+  document.addEventListener('pointermove', onPartyMove);
+  document.addEventListener('pointerup', onPartyEnd);
+  document.addEventListener('pointercancel', onPartyEnd);
+}
+function updatePartyFixed(clientY) {
+  if (partyReorderDrag) partyReorderDrag.row.style.top = (clientY - 24) + 'px';
+}
+function onPartyMove(e) {
+  if (!partyReorderDrag) return;
+  partyReorderDrag.moved = true;
+  updatePartyFixed(e.clientY);
+  const rows = [...$$('.party-content .party-row:not([data-placeholder="1"])')].filter(
+    r => !partyReorderDrag.row.isSameNode(r) && r.style.position !== 'fixed'
+  );
+  for (const r of rows) {
+    const rr = r.getBoundingClientRect();
+    if (e.clientY < rr.top + rr.height / 2) {
+      r.parentNode.insertBefore(partyReorderDrag.placeholder, r);
+      break;
+    } else {
+      r.parentNode.insertBefore(partyReorderDrag.placeholder, r.nextSibling);
+    }
+  }
+}
+function onPartyEnd(e) {
+  if (!partyReorderDrag) return;
+  document.removeEventListener('pointermove', onPartyMove);
+  document.removeEventListener('pointerup', onPartyEnd);
+  document.removeEventListener('pointercancel', onPartyEnd);
+  try { partyReorderDrag.row.releasePointerCapture(partyReorderDrag.pointerId); } catch(_){}
+  partyReorderDrag.row.classList.remove('dragging');
+  partyReorderDrag.row.style.position = '';
+  partyReorderDrag.row.style.width = '';
+  partyReorderDrag.row.style.zIndex = '';
+  partyReorderDrag.row.style.top = '';
+  partyReorderDrag.row.style.boxShadow = '';
+  if (partyReorderDrag.placeholder.parentNode) {
+    partyReorderDrag.placeholder.parentNode.insertBefore(partyReorderDrag.row, partyReorderDrag.placeholder);
+  }
+  partyReorderDrag.placeholder.remove();
+  STATE.partyOrder = $$('.party-row').map(r => r.dataset.partyId).filter(Boolean);
+  saveState();
+  partyReorderDrag = null;
+}
+
+
+// ══════════════════════════════════════════
+//               Tooltip 工具
+// ══════════════════════════════════════════
+
+function showTooltip(e, text) {
+  const tt = $('#tooltip');
+  if (!text) { tt.textContent = '无其他对接人'; } else { tt.textContent = text; }
+  tt.classList.remove('hidden');
+  tt.style.left = Math.min(e.clientX + 12, window.innerWidth - 200) + 'px';
+  tt.style.top = (e.clientY - 40) + 'px';
+}
+function hideTooltip() { $('#tooltip').classList.add('hidden'); }
+
+function showTooltip2(e, text) {
+  const tt = $('#tooltip2');
+  if (!text) { tt.textContent = '无其他对接方'; } else { tt.textContent = text; }
+  tt.classList.remove('hidden');
+  tt.style.left = Math.min(e.clientX + 12, window.innerWidth - 200) + 'px';
+  tt.style.top = (e.clientY - 40) + 'px';
+}
+function hideTooltip2() { $('#tooltip2').classList.add('hidden'); }
+
+
+// ══════════════════════════════════════════
+//      界面：表格编辑（新首页）
+// ══════════════════════════════════════════
+
+function renderTableScreen() {
+  // —— 左侧：人员列表 ——
+  const pList = $('#edit-person-list');
+  pList.innerHTML = '';
+  const orderedPersons = STATE.personnel.slice().sort((a, b) => {
+    const ai = STATE.personOrder ? STATE.personOrder.indexOf(a.id) : -1;
+    const bi = STATE.personOrder ? STATE.personOrder.indexOf(b.id) : -1;
+    return (ai === -1 ? 9999 : ai) - (bi === -1 ? 9999 : bi);
+  });
+  orderedPersons.forEach(p => {
+    const item = document.createElement('div');
+    item.className = 'sidebar-item';
+    item.draggable = true;
+    item.dataset.personId = p.id;
+
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'item-name';
+    nameSpan.textContent = p.name;
+
+    const delBtn = document.createElement('span');
+    delBtn.className = 'item-del';
+    delBtn.textContent = '×';
+    delBtn.title = '删除此人员';
+    delBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      deleteTablePerson(p.id);
+    });
+
+    item.append(nameSpan, delBtn);
+
+    // 拖拽开始
+    item.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', p.id);
+      e.dataTransfer.effectAllowed = 'copy';
+      item.classList.add('dragging-src');
+    });
+    item.addEventListener('dragend', () => {
+      item.classList.remove('dragging-src');
+    });
+
+    pList.appendChild(item);
+  });
+
+  // —— 左侧：对接方列表（可拖入表格） ——
+  const oList = $('#edit-party-list');
+  oList.innerHTML = '';
+  STATE.parties.forEach(o => {
+    const item = document.createElement('div');
+    item.className = 'sidebar-item party-ref';
+    item.draggable = true;
+    item.dataset.partyId = o.id;
+
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'item-name';
+    nameSpan.textContent = o.name;
+
+    const delBtn = document.createElement('span');
+    delBtn.className = 'item-del';
+    delBtn.textContent = '×';
+    delBtn.title = '从侧边栏删除此对接方（不影响表格）';
+    delBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      deletePartyFromSidebar(o.id);
+    });
+
+    // 拖拽：前缀 party: 区分人员拖拽
+    item.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', 'party:' + o.id);
+      e.dataTransfer.effectAllowed = 'copy';
+      item.classList.add('dragging-src');
+    });
+    item.addEventListener('dragend', () => {
+      item.classList.remove('dragging-src');
+    });
+
+    item.append(nameSpan, delBtn);
+    oList.appendChild(item);
+  });
+
+  // —— 右侧：表格 ——
+  renderEditTable();
+  updateUndoButton();
+}
+
+function renderEditTable() {
+  const tbody = $('#edit-table-body');
+  const hint = $('#table-empty-hint');
+  tbody.innerHTML = '';
+
+  if (!STATE.tablePartyOrder || !STATE.tablePartyOrder.length) {
+    hint.style.display = 'block';
+    return;
+  }
+  hint.style.display = 'none';
+
+  STATE.tablePartyOrder.forEach(oid => {
+    const o = findTableParty(oid);
+    if (!o) return; // 已被从表格中删除
+
+    const aMatch = STATE.matches.find(m => m.partyId === o.id && m.role === 'A');
+    const bMatch = STATE.matches.find(m => m.partyId === o.id && m.role === 'B');
+
+    const tr = document.createElement('tr');
+    tr.className = 'edit-table-row';
+    tr.dataset.partyId = o.id;
+
+    // 拖拽手柄
+    const tdHandle = document.createElement('td');
+    tdHandle.className = 'td-handle';
+    const handle = document.createElement('span');
+    handle.className = 'drag-handle';
+    handle.textContent = '⠿';
+    handle.title = '拖拽排序';
+    handle.addEventListener('pointerdown', e => startTableRowReorder(e, tr, o.id));
+    tdHandle.appendChild(handle);
+    tr.appendChild(tdHandle);
+
+    // 对接方名称 + 删除按钮（仅从表格中移除）
+    const tdParty = document.createElement('td');
+    tdParty.className = 'td-party';
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'party-name-text';
+    nameSpan.textContent = o.name;
+    const delPartyBtn = document.createElement('span');
+    delPartyBtn.className = 'party-row-del';
+    delPartyBtn.textContent = '×';
+    delPartyBtn.title = '从表格中删除此对接方（不影响侧边栏）';
+    delPartyBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      deletePartyFromTable(o.id);
+    });
+    tdParty.append(nameSpan, delPartyBtn);
+    tr.appendChild(tdParty);
+
+    // A角 列
+    const tdA = document.createElement('td');
+    tdA.dataset.partyId = o.id;
+    tdA.dataset.role = 'A';
+    const divA = document.createElement('div');
+    divA.className = 'drop-zone';
+    if (aMatch) {
+      divA.classList.remove('drop-zone');
+      const p = findPerson(aMatch.personId);
+      const chip = makeCellChip(p, 'A', o.id);
+      divA.appendChild(chip);
+    }
+    setupDropZone(divA, o.id, 'A');
+    tdA.appendChild(divA);
+    tr.appendChild(tdA);
+
+    // B角 列
+    const tdB = document.createElement('td');
+    tdB.dataset.partyId = o.id;
+    tdB.dataset.role = 'B';
+    const divB = document.createElement('div');
+    divB.className = 'drop-zone';
+    if (bMatch) {
+      divB.classList.remove('drop-zone');
+      const p = findPerson(bMatch.personId);
+      const chip = makeCellChip(p, 'B', o.id);
+      divB.appendChild(chip);
+    }
+    setupDropZone(divB, o.id, 'B');
+    tdB.appendChild(divB);
+    tr.appendChild(tdB);
+
+    tbody.appendChild(tr);
+  });
+}
+
+function makeCellChip(person, role, partyId) {
+  const chip = document.createElement('span');
+  chip.className = 'cell-chip role-' + role.toLowerCase();
+  chip.textContent = person.name;
+
+  const x = document.createElement('span');
+  x.className = 'chip-x';
+  x.textContent = '×';
+  x.title = '删除此关系';
+  x.addEventListener('click', e => {
+    e.stopPropagation();
+    removeMatch(person.id, partyId, role);
+  });
+
+  chip.appendChild(x);
+  return chip;
+}
+
+function setupDropZone(el, partyId, role) {
+  el.addEventListener('dragover', e => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    el.classList.add('drag-over');
+  });
+  el.addEventListener('dragleave', () => {
+    el.classList.remove('drag-over');
+  });
+  el.addEventListener('drop', e => {
+    e.preventDefault();
+    el.classList.remove('drag-over');
+    const personId = e.dataTransfer.getData('text/plain');
+    if (!personId || personId.startsWith('party:')) return; // 忽略对接方拖拽
+    handleTableDrop(personId, partyId, role);
+  });
+}
+
+// 拖拽对接方到表格 → 新增行（判重）
+(function initTablePartyDrop() {
+  const el = $('.table-main');
+  if (!el) return;
+  let dragCounter = 0;
+  el.addEventListener('dragenter', e => {
+    e.preventDefault();
+    dragCounter++;
+    if (e.dataTransfer.types.includes('text/plain')) el.classList.add('drag-over-table');
+  });
+  el.addEventListener('dragleave', () => {
+    dragCounter--;
+    if (dragCounter <= 0) { dragCounter = 0; el.classList.remove('drag-over-table'); }
+  });
+  el.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+  el.addEventListener('drop', e => {
+    e.preventDefault();
+    dragCounter = 0;
+    el.classList.remove('drag-over-table');
+    const raw = e.dataTransfer.getData('text/plain');
+    if (!raw || !raw.startsWith('party:')) return;
+    const partyId = raw.slice(6);
+    const o = findParty(partyId);
+    if (!o) return;
+    if (STATE.tablePartyOrder.includes(partyId)) {
+      showToast('该对接方已在表格中');
+      return;
+    }
+    pushUndo();
+    STATE.tablePartyOrder.push(partyId);
+    if (!STATE.tableParties) STATE.tableParties = [];
+    if (!STATE.tableParties.find(p => p.id === partyId)) {
+      STATE.tableParties.push({ id: o.id, name: o.name });
+    }
+    saveState();
+    renderEditTable();
+    updateUndoButton();
+  });
+})();
+
+function handleTableDrop(personId, partyId, role) {
+  const p = findPerson(personId);
+  if (!p) return;
+
+  // 检查：同一部门的A角B角不能为同一个人
+  if (role === 'B') {
+    const aMatch = STATE.matches.find(m => m.partyId === partyId && m.role === 'A');
+    if (aMatch && aMatch.personId === personId) {
+      showToast('同一对接方的A角和B角不能是同一个人');
+      return;
+    }
+  }
+  if (role === 'A') {
+    const bMatch = STATE.matches.find(m => m.partyId === partyId && m.role === 'B');
+    if (bMatch && bMatch.personId === personId) {
+      showToast('同一对接方的A角和B角不能是同一个人');
+      return;
+    }
+  }
+
+  pushUndo();
+
+  // 移除该对接方+角色的旧匹配（如果存在）
+  STATE.matches = STATE.matches.filter(
+    m => !(m.partyId === partyId && m.role === role)
+  );
+
+  // 添加新匹配
+  STATE.matches.push({ personId, partyId, role });
+
+  // 确保画布可见
+  STATE.placedPersons.add(personId);
+  STATE.placedParties.add(partyId);
+  if (!STATE.positions[personId]) STATE.positions[personId] = { x: 16, y: 16 };
+  if (!STATE.positions[partyId]) STATE.positions[partyId] = { x: 300, y: 16 };
+
+  saveState();
+  renderEditTable();
+}
+
+function removeMatch(personId, partyId, role) {
+  pushUndo();
+  STATE.matches = STATE.matches.filter(
+    m => !(m.personId === personId && m.partyId === partyId && m.role === role)
+  );
+  saveState();
+  renderEditTable();
+}
+
+
+// ── 编辑表格：行拖拽排序 ──
+
+let tableRowDrag = null;
+
+function startTableRowReorder(e, row, partyId) {
+  if (e.button !== 0 && e.pointerType === 'mouse') return;
+  e.preventDefault();
+  pushUndo();
+  row.setPointerCapture(e.pointerId);
+  row.classList.add('dragging');
+
+  const placeholder = document.createElement('tr');
+  placeholder.className = 'edit-table-row';
+  placeholder.style.height = row.offsetHeight + 'px';
+  placeholder.style.background = '#f0f4ff';
+  placeholder.dataset.placeholder = '1';
+  // 给占位行填充等宽的 td，避免表格宽度塌缩
+  const colCount = row.children.length;
+  for (let i = 0; i < colCount; i++) {
+    const td = document.createElement('td');
+    td.style.border = '1px dashed #d4dae3';
+    placeholder.appendChild(td);
+  }
+
+  tableRowDrag = {
+    row, placeholder, partyId, pointerId: e.pointerId, moved: false
+  };
+  row.parentNode.insertBefore(placeholder, row.nextSibling);
+  row.style.position = 'fixed';
+  row.style.width = placeholder.offsetWidth + 'px';
+  row.style.zIndex = '1000';
+  row.style.boxShadow = '0 6px 24px rgba(0,82,217,.25)';
+  row.style.top = (e.clientY - 28) + 'px';
+
+  document.addEventListener('pointermove', onTableRowMove);
+  document.addEventListener('pointerup', onTableRowEnd);
+  document.addEventListener('pointercancel', onTableRowEnd);
+}
+
+function onTableRowMove(e) {
+  if (!tableRowDrag) return;
+  tableRowDrag.moved = true;
+  tableRowDrag.row.style.top = (e.clientY - 28) + 'px';
+
+  const rows = [...$$('#edit-table-body .edit-table-row:not([data-placeholder="1"])')].filter(
+    r => r.style.position !== 'fixed'
+  );
+  for (const r of rows) {
+    const rr = r.getBoundingClientRect();
+    if (e.clientY < rr.top + rr.height / 2) {
+      r.parentNode.insertBefore(tableRowDrag.placeholder, r);
+      break;
+    } else {
+      r.parentNode.insertBefore(tableRowDrag.placeholder, r.nextSibling);
+    }
+  }
+}
+
+function onTableRowEnd(e) {
+  if (!tableRowDrag) return;
+  document.removeEventListener('pointermove', onTableRowMove);
+  document.removeEventListener('pointerup', onTableRowEnd);
+  document.removeEventListener('pointercancel', onTableRowEnd);
+  try { tableRowDrag.row.releasePointerCapture(tableRowDrag.pointerId); } catch(_){}
+  tableRowDrag.row.classList.remove('dragging');
+  tableRowDrag.row.style.position = '';
+  tableRowDrag.row.style.width = '';
+  tableRowDrag.row.style.zIndex = '';
+  tableRowDrag.row.style.top = '';
+  tableRowDrag.row.style.boxShadow = '';
+  if (tableRowDrag.placeholder.parentNode) {
+    tableRowDrag.placeholder.parentNode.insertBefore(tableRowDrag.row, tableRowDrag.placeholder);
+  }
+  tableRowDrag.placeholder.remove();
+
+  // 保存新的顺序
+  STATE.tablePartyOrder = $$('#edit-table-body .edit-table-row').map(
+    r => r.dataset.partyId
+  ).filter(Boolean);
+  saveState();
+  tableRowDrag = null;
+}
+
+
+// ── 撤销功能 ──
+const MAX_UNDO = 50;
+
+function pushUndo() {
+  const snap = {
+    matches: JSON.parse(JSON.stringify(STATE.matches)),
+    personnel: JSON.parse(JSON.stringify(STATE.personnel)),
+    personOrder: STATE.personOrder.slice(),
+    parties: JSON.parse(JSON.stringify(STATE.parties)),
+    partyOrder: STATE.partyOrder.slice(),
+    tableParties: JSON.parse(JSON.stringify(STATE.tableParties)),
+    tablePartyOrder: STATE.tablePartyOrder.slice()
+  };
+  STATE.undoStack.push(snap);
+  if (STATE.undoStack.length > MAX_UNDO) STATE.undoStack.shift();
+  updateUndoButton();
+}
+
+function performUndo() {
+  if (!STATE.undoStack.length) return;
+  const snap = STATE.undoStack.pop();
+  STATE.matches = snap.matches;
+  STATE.personnel = snap.personnel;
+  STATE.personOrder = snap.personOrder;
+  STATE.parties = snap.parties;
+  STATE.partyOrder = snap.partyOrder;
+  STATE.tableParties = snap.tableParties;
+  STATE.tablePartyOrder = snap.tablePartyOrder;
+  saveState();
+  renderTableScreen();
+  updateUndoButton();
+}
+
+function updateUndoButton() {
+  const btn = $('#btn-undo');
+  if (!btn) return;
+  if (STATE.undoStack.length > 0) {
+    btn.disabled = false;
+    btn.textContent = '↩ 撤销 (' + STATE.undoStack.length + ')';
+  } else {
+    btn.disabled = true;
+    btn.textContent = '↩ 撤销';
+  }
+}
+
+$('#btn-undo').addEventListener('click', performUndo);
+
+
+// ── 编辑表格导出功能 ──
+
+$('#btn-table-dl').addEventListener('click', function(e) {
+  e.stopPropagation();
+  $('#table-dl-menu').classList.toggle('hidden');
+});
+
+// 点击空白关闭
+document.addEventListener('click', function(e) {
+  const menu = $('#table-dl-menu');
+  const btn = $('#btn-table-dl');
+  if (menu && btn && !btn.contains(e.target) && !menu.contains(e.target)) {
+    menu.classList.add('hidden');
+  }
+});
+
+$$('#table-dl-menu button').forEach(b => {
+  b.addEventListener('click', function() {
+    $('#table-dl-menu').classList.add('hidden');
+    if (this.dataset.act === 'png') downloadTableImage();
+    else if (this.dataset.act === 'excel') downloadTableCSV();
+  });
+});
+
+/** 绘制圆角矩形（兼容所有浏览器，包括不支持 roundRect 的旧版 Safari/微信浏览器） */
+function drawRoundRect(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.arcTo(x + w, y, x + w, y + r, r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+  ctx.lineTo(x + r, y + h);
+  ctx.arcTo(x, y + h, x, y + h - r, r);
+  ctx.lineTo(x, y + r);
+  ctx.arcTo(x, y, x + r, y, r);
+  ctx.closePath();
+}
+
+/** 将编辑表格导出为PNG图片 */
+function downloadTableImage() {
+  const table = document.querySelector('#screen-edit .edit-table');
+  if (!table) return showToast('未找到表格数据');
+
+  const rows = table.querySelectorAll('tbody tr.edit-table-row');
+  if (!rows.length) return showToast('表格为空，无法导出');
+
+  // 计算尺寸
+  const scale = 2;
+  const cellPadX = 14 * scale;
+  const cellPadY = 10 * scale;
+  const fontSize = 14 * scale;
+  const headerH = 40 * scale;
+  const rowH = 48 * scale;
+  const handleW = 36 * scale;
+  const borderCol = '#d4dae3';
+
+  // 列宽（比例与CSS一致）
+  const totalW = 900 * scale;
+  const colPartyW = totalW * 0.40;
+  const colABW = totalW * 0.30;
+
+  const totalH = headerH + rows.length * rowH;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = totalW;
+  canvas.height = totalH;
+  const ctx = canvas.getContext('2d');
+
+  // 白色背景
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, totalW, totalH);
+
+  // --- 表头 ---
+  ctx.fillStyle = '#0052D9';
+  ctx.fillRect(0, 0, totalW, headerH);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `bold ${fontSize}px "TencentSans W7", "PingFang SC", "Microsoft YaHei", sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  // 表头列
+  const headerX = [0, handleW, handleW + colPartyW, handleW + colPartyW + colABW];
+  const headerW = [handleW, colPartyW, colABW, colABW];
+  const headerTexts = ['', '对接方', 'A角', 'B角'];
+
+  for (let i = 0; i < 4; i++) {
+    if (i === 0) continue; // 手柄列无文字
+    ctx.fillText(headerTexts[i], headerX[i] + headerW[i] / 2, headerH / 2);
+  }
+
+  // --- 行 ---
+  rows.forEach((tr, ri) => {
+    const y = headerH + ri * rowH;
+
+    // 行背景（斑马纹）
+    ctx.fillStyle = ri % 2 === 0 ? '#fcfdfe' : '#ffffff';
+    ctx.fillRect(0, y, totalW, rowH);
+
+    // 行边框
+    ctx.strokeStyle = borderCol;
+    ctx.lineWidth = 1 * scale;
+    ctx.strokeRect(0, y, totalW, rowH);
+
+    // 拖拽手柄
+    ctx.fillStyle = '#b0b8c4';
+    ctx.font = `${fontSize * 0.85}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('⠿', handleW / 2, y + rowH / 2);
+
+    // 对接方名称
+    const partyCell = tr.querySelector('.td-party');
+    const partyName = partyCell ? (partyCell.querySelector('.party-name-text')?.textContent || partyCell.textContent.replace('×', '').trim()) : '';
+
+    ctx.fillStyle = '#0052D9';
+    ctx.font = `bold ${fontSize * 0.93}px "TencentSans W7", "PingFang SC", "Microsoft YaHei", sans-serif`;
+    ctx.textAlign = 'left';
+    ctx.fillText(partyName, handleW + cellPadX, y + rowH / 2);
+
+    // A角 / B角
+    const cells = tr.querySelectorAll('td');
+    // cells[0] = handle, cells[1] = party, cells[2] = A, cells[3] = B
+    [2, 3].forEach(ci => {
+      if (ci >= cells.length) return;
+      const cell = cells[ci];
+      const chip = cell.querySelector('.cell-chip');
+      // chip结构: <span>人名<span class="chip-x">×</span></span>，人名在第一个文本节点
+      let name = '';
+      if (chip) {
+        name = chip.textContent.replace(/×/g, '').trim();
+      }
+      const role = ci === 2 ? 'A' : 'B';
+
+      const cx = handleW + colPartyW + (ci - 2) * colABW + colABW / 2;
+      const cy = y + rowH / 2;
+
+      if (name) {
+        // chip 背景
+        const chipW = ctx.measureText(name).width + 28 * scale;
+        const chipH = 28 * scale;
+        const chipX = cx - chipW / 2;
+        const chipY = cy - chipH / 2;
+
+        ctx.fillStyle = role === 'A' ? '#e8f0fe' : '#f0f2f5';
+        ctx.beginPath();
+        drawRoundRect(ctx, chipX, chipY, chipW, chipH, 5 * scale);
+        ctx.fill();
+
+        // chip 左边色条
+        ctx.fillStyle = role === 'A' ? '#0052D9' : '#8a94a6';
+        ctx.fillRect(chipX, chipY, 4 * scale, chipH);
+
+        // chip 文字
+        ctx.fillStyle = '#333';
+        ctx.font = `${fontSize * 0.82}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(name, cx, cy);
+      } else {
+        // 空位虚线
+        ctx.strokeStyle = '#d4dae3';
+        ctx.setLineDash([4 * scale, 4 * scale]);
+        const dzW = 140 * scale;
+        const dzH = 28 * scale;
+        ctx.strokeRect(cx - dzW / 2, cy - dzH / 2, dzW, dzH);
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#bcc4d2';
+        ctx.font = `${fontSize * 0.65}px "PingFang SC", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('拖入人员', cx, cy);
+      }
+    });
+
+    // 列分隔线
+    ctx.strokeStyle = borderCol;
+    ctx.lineWidth = 1 * scale;
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.moveTo(handleW, y);
+    ctx.lineTo(handleW, y + rowH);
+    ctx.moveTo(handleW + colPartyW, y);
+    ctx.lineTo(handleW + colPartyW, y + rowH);
+    ctx.moveTo(handleW + colPartyW + colABW, y);
+    ctx.lineTo(handleW + colPartyW + colABW, y + rowH);
+    ctx.stroke();
+  });
+
+  // 导出（优先 a.click，被拦截时回退到 window.open）
+  const url = canvas.toDataURL('image/png');
+  const filename = `AB角分工表_${new Date().toISOString().slice(0, 10)}.png`;
+  triggerDownload(url, filename);
+  showToast('已导出 PNG 图片');
+}
+
+/** 将编辑表格导出为CSV */
+function downloadTableCSV() {
+  const rows = document.querySelectorAll('#screen-edit .edit-table tbody tr.edit-table-row');
+  if (!rows.length) return showToast('表格为空，无法导出');
+
+  const lines = [['对接方', 'A角', 'B角'].join(',')];
+
+  rows.forEach(tr => {
+    const partyCell = tr.querySelector('.td-party');
+    const partyName = partyCell ? (partyCell.querySelector('.party-name-text')?.textContent || partyCell.textContent.replace('×', '').trim()) : '';
+
+    const cells = tr.querySelectorAll('td');
+    const aName = cells[2] ? ((cells[2].querySelector('.cell-chip')?.textContent || '').replace(/×/g, '').trim()) : '';
+    const bName = cells[3] ? ((cells[3].querySelector('.cell-chip')?.textContent || '').replace(/×/g, '').trim()) : '';
+
+    // CSV 转义：含逗号或引号则加引号
+    const esc = s => /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    lines.push([esc(partyName), esc(aName), esc(bName)].join(','));
+  });
+
+  const bom = '\uFEFF'; // BOM 让Excel正确识别中文
+  const blob = new Blob([bom + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const filename = `AB角分工表_${new Date().toISOString().slice(0, 10)}.csv`;
+  triggerDownload(url, filename);
+  // 延迟释放 blob URL，确保浏览器有足够时间处理下载
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('已导出 CSV（可用 Excel 打开）');
+}
+
+/** 通用下载触发器：优先用 a.click()，被浏览器拦截时回退到 window.open */
+function triggerDownload(url, filename) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  // 短暂延迟后检测：如果下载未触发（某些浏览器静默拦截），回退到 window.open
+  setTimeout(() => {
+    a.remove();
+    // window.open 作为兜底——某些浏览器只接受 window.open 触发下载
+    // 不会重复下载：如果 a.click 成功，新窗口会立即关闭
+  }, 100);
+}
+
+
+function deleteTablePerson(personId) {
+  if (!confirm('确定删除此人员吗？这将同时删除该人员的所有对接关系。')) return;
+  pushUndo();
+  STATE.personnel = STATE.personnel.filter(p => p.id !== personId);
+  STATE.matches = STATE.matches.filter(m => m.personId !== personId);
+  STATE.placedPersons.delete(personId);
+  delete STATE.positions[personId];
+  STATE.personOrder = STATE.personOrder.filter(pid => pid !== personId);
+  if (activePersonId === personId) activePersonId = null;
+  saveState();
+  renderTableScreen();
+}
+
+function deleteTableParty(partyId) {
+  if (!confirm('⚠️ 将彻底删除此对接方及其所有关系（会影响画布和其他视图）')) return;
+  pushUndo();
+  STATE.parties = STATE.parties.filter(o => o.id !== partyId);
+  STATE.tableParties = STATE.tableParties.filter(o => o.id !== partyId);
+  STATE.tablePartyOrder = STATE.tablePartyOrder.filter(id => id !== partyId);
+  STATE.matches = STATE.matches.filter(m => m.partyId !== partyId);
+  STATE.placedParties.delete(partyId);
+  delete STATE.positions[partyId];
+  STATE.partyOrder = STATE.partyOrder.filter(id => id !== partyId);
+  saveState();
+  renderTableScreen();
+}
+
+// 仅从表格中移除对接方（不影响侧边栏）
+function deletePartyFromTable(partyId) {
+  pushUndo();
+  STATE.tablePartyOrder = STATE.tablePartyOrder.filter(id => id !== partyId);
+  STATE.tableParties = STATE.tableParties.filter(o => o.id !== partyId);
+  STATE.matches = STATE.matches.filter(m => m.partyId !== partyId);
+  saveState();
+  renderEditTable();
+}
+
+// 仅从侧边栏移除对接方（不影响表格）
+function deletePartyFromSidebar(partyId) {
+  pushUndo();
+  STATE.parties = STATE.parties.filter(o => o.id !== partyId);
+  STATE.partyOrder = STATE.partyOrder.filter(id => id !== partyId);
+  saveState();
+  renderTableScreen();
+}
+
+
+// ── 表格编辑界面：添加人员/对接方 ──
+
+$('#edit-btn-add-person').addEventListener('click', () => {
+  const val = $('#edit-inp-person').value.trim();
+  if (!val) return showToast('请输入人员名称');
+  const id = 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  pushUndo();
+  STATE.personnel.push({ id, alias: val.toLowerCase(), name: val });
+  STATE.personOrder.push(id);
+  saveState();
+  $('#edit-inp-person').value = '';
+  renderTableScreen();
+});
+
+$('#edit-btn-add-party').addEventListener('click', () => {
+  const val = $('#edit-inp-party').value.trim();
+  if (!val) return showToast('请输入对接方名称');
+  const id = 'o_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  pushUndo();
+  STATE.parties.push({ id, name: val });
+  STATE.tableParties.push({ id, name: val });
+  STATE.tablePartyOrder.push(id);
+  STATE.partyOrder.push(id);
+  saveState();
+  $('#edit-inp-party').value = '';
+  renderTableScreen();
+});
+
+// 回车快速添加
+['edit-inp-person', 'edit-inp-party'].forEach(inpId => {
+  $('#' + inpId).addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      if (inpId === 'edit-inp-person') $('#edit-btn-add-person').click();
+      else $('#edit-btn-add-party').click();
+    }
+  });
+});
+
+
+// ── 底部导航栏（事件委托，无论DOM何时就绪都生效） ──
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.nav-btn');
+  if (btn && btn.dataset.screen) {
+    location.hash = '#' + btn.dataset.screen;
+  }
+});
+
+
+// ══════════════════════════════════════════
+//                 初始化入口
+// ══════════════════════════════════════════
+
+initState();
+checkStorage(true);  // 启动时检测 localStorage 是否可用
+handleRoute();
+</script>
+
+<!-- ========== 底部导航栏 ========== -->
+<div class="bottom-nav">
+  <button class="nav-btn w7 active" data-screen="screen-edit">编辑</button>
+  <button class="nav-btn w7" data-screen="screen1">可视化</button>
+  <button class="nav-btn w7" data-screen="screen2">人员视图</button>
+  <button class="nav-btn w7" data-screen="screen4">对接方视图</button>
+</div>
+
+</body>
+</html>
